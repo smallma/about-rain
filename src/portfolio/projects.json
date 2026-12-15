@@ -1,0 +1,2250 @@
+[
+  {
+    "key": "flow",
+    "title": "Frameflow 生成任務平台",
+    "content": "安排多台 ComfyUI 的工作佇列，處理同卡互斥與中斷恢復。修正格式後，掃描判為相容的工作流從 2 套增至 24 套。",
+    "tech": "React／Node.js／SQLite",
+    "state": "實作",
+    "cat": "AI 工作流與開發工具",
+    "num": 26,
+    "links": [
+      {
+        "url": "https://comfyui-create-videos.vercel.app/?demo=1",
+        "label": "互動示範"
+      }
+    ],
+    "detail": {
+      "problem": "多個影片生成服務可能共用一張顯示卡。若只看各自的待辦清單，兩個任務就可能同時吃滿顯示記憶體。",
+      "approach": "我把共用顯示卡的服務編成一組，派送前檢查忙碌狀態和可用記憶體。送出後若斷線，先鎖住任務並查核遠端紀錄，再決定是否重送。另補上巢狀工作流的欄位解析與預設值。",
+      "proof": "同批工作流通過格式掃描的數量由 2 套增至 24 套。另以一套流程完成實機生成和播放驗證。線上示範使用模擬資料。",
+      "stack": [
+        "ComfyUI",
+        "Node.js",
+        "SQLite",
+        "React",
+        "Playwright"
+      ],
+      "photo": "Frameflow 示範工作區。任務和機器狀態為模擬資料，縮圖使用 Unsplash 示意照片。"
+    },
+    "portrait": true,
+    "featured": true,
+    "github": false
+  },
+  {
+    "key": "overlay",
+    "title": "瀏覽器疊圖對版",
+    "content": "用 OnePixelOkGoGo 把設計稿疊在網頁上。以文件座標補償捲動位移，讓長頁拖曳對版時仍能準確定位。",
+    "tech": "Chrome Extension",
+    "state": "工具",
+    "cat": "品質工程與資料檢查",
+    "num": 12,
+    "links": [
+      {
+        "label": "Chrome 商店下載",
+        "url": "https://chromewebstore.google.com/detail/onepixelokgogo/mgojihpngfjnhidaeoeedjbkcegddcdc"
+      },
+      {
+        "url": "https://github.com/smallma/one-pixel-ok-gogo",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "長頁對版時，設計稿拖到一半又捲動頁面，游標和圖層容易錯位，細小的間距差異就很難判讀。",
+      "approach": "我把拖曳起點和移動位置都換算成文件座標，納入水平與垂直捲動量。再把圖層和輔助線放在獨立的操作面板，提供鎖定、顯示切換和鍵盤微調。",
+      "proof": "OnePixelOkGoGo 已在 Chrome 線上應用程式商店上架。可用方向鍵微調 1 像素，按住 Shift 則一次移動 10 像素。",
+      "stack": [
+        "Chrome Extension",
+        "JavaScript",
+        "Shadow DOM",
+        "Pointer Events"
+      ],
+      "photo": "OnePixelOkGoGo 本機介面測試，以作品網站示範間距量測。"
+    },
+    "portrait": false,
+    "featured": true,
+    "github": true
+  },
+  {
+    "key": "desktop",
+    "title": "Desktop Pet 桌寵工作助理",
+    "content": "依訊息日期、是否明確要求本人確認來排序。點過的提醒不重複跳出，工作是否完成另行記錄。",
+    "tech": "Swift／macOS",
+    "state": "實作",
+    "cat": "桌面應用與裝置整合",
+    "num": 52,
+    "links": [
+      {
+        "url": "https://github.com/smallma/Desktop-Pet",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "一封信改了摘要又跳出提醒，使用者得反覆辨認自己是否已經看過。",
+      "approach": "我用來源訊息的識別資訊產生 SHA-256 指紋，只記錄主動關閉的那一則。自動輪播不會寫入已讀紀錄，關閉提醒也保留待辦狀態。",
+      "proof": "用隔離的合成訊息完成 83 項檢查，涵蓋關閉後重啟、輪播與原有提示行為。",
+      "stack": [
+        "Swift",
+        "macOS",
+        "SHA-256"
+      ],
+      "photo": "桌寵的動作實驗室，載入 macOS 版灰貓圖集，檢查動作切換及游標跟隨。"
+    },
+    "portrait": false,
+    "featured": true,
+    "github": true
+  },
+  {
+    "key": "crop",
+    "title": "PMKT Image Studio",
+    "content": "多張圖片各自保留裁切狀態。旋轉時換算裁切座標，讓使用者能回頭修改而不破壞原圖。",
+    "tech": "Canvas／影像處理",
+    "state": "實作",
+    "cat": "影像、設計與內容工具",
+    "num": 44,
+    "links": [
+      {
+        "url": "https://image-crop-ten.vercel.app/",
+        "label": "開啟作品"
+      },
+      {
+        "url": "https://github.com/smallma/image-crop",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "同一批行銷圖片要輸出成不同社群尺寸，旋轉或重新構圖時，編輯者常需要找回剛剛裁掉的範圍。",
+      "approach": "我為每張圖保存原圖、裁切框與輸出尺寸，旋轉和翻轉時一併換算裁切座標。預覽與匯出共用位置計算，拖曳範圍則依縮放後的餘量調整，避免邊緣露白。",
+      "proof": "圖片在瀏覽器內處理，可重新開啟原圖調整裁切，並輸出 JPG、PNG 或 WebP。",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Canvas API",
+        "Vite"
+      ],
+      "photo": "PMKT Image Studio 本機編輯畫面，使用三張作品集造型測試多圖裁切。"
+    },
+    "portrait": false,
+    "featured": true,
+    "github": true
+  },
+  {
+    "key": "matter",
+    "title": "Still / Matter 即時光學實驗",
+    "content": "以 K 的 SHPO1 貓咪場景研究粒子消散、玻璃折射與景深。拖曳可切換觀察角度，並能即時調整材質。",
+    "tech": "Three.js／Gaussian Splatting",
+    "state": "視覺研究",
+    "cat": "互動教學、動態與 3D",
+    "num": 78,
+    "links": [
+      {
+        "url": "https://still-matter-2026-touchdesigner.vercel.app/",
+        "label": "調整光影"
+      }
+    ],
+    "detail": {
+      "problem": "要比較玻璃、粒子與霧化效果，最有用的方式是在同一份立體掃描上切換材質，並固定時間觀察差異。",
+      "approach": "我將含 546,229 個高斯點的場景轉成瀏覽器引擎支援的格式，保留位置、尺度與色彩資訊。用螢幕空間取樣近似折射，讓使用者直接調整粒子散逸、密度與景深。",
+      "proof": "瀏覽器驗證涵蓋拖曳環繞、預設效果切換、手機尺寸版面及 720p WebM 錄影回放。",
+      "stack": [
+        "Three.js",
+        "Spark",
+        "Gaussian Splatting",
+        "Python",
+        "WebM"
+      ],
+      "photo": "調整即時光學材質的操作畫面。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "pixel",
+    "title": "PixelScope 圖片品質比較",
+    "content": "將不同壓縮版本放在同一檢視區，同步比較細節，協助取捨圖片品質與傳輸成本。",
+    "tech": "影像處理／Web",
+    "state": "實作",
+    "cat": "品質工程與資料檢查",
+    "num": 11,
+    "links": [
+      {
+        "url": "https://asus-img-quality-checker.vercel.app/",
+        "label": "開啟作品"
+      }
+    ],
+    "detail": {
+      "problem": "同一張圖輸出成不同解析度後，各自放大很難對準同一個細節，尤其是細字、髮絲和高反差邊緣。",
+      "approach": "我先扣掉圖片在容器中的留白，把游標位置換算成圖上的相對座標。每個檢視區再依自己的尺寸還原焦點，同步移動放大鏡，靠近邊緣時限制鏡框位置。",
+      "proof": "瀏覽器可同時比較最多 5 張圖片，支援本機檔案與圖片網址，也能關閉同步單獨檢視。",
+      "stack": [
+        "JavaScript",
+        "DOM",
+        "CSS",
+        "requestAnimationFrame"
+      ],
+      "photo": "PixelScope 本機對照測試，兩個壓縮版本同步顯示放大範圍。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "oracle",
+    "title": "Quantum Oracle 規則引擎",
+    "content": "將曆法、卦象映射與文字解釋分開，測試日期邊界並設計模型不可用時的替代流程。",
+    "tech": "規則引擎／LLM",
+    "state": "研究實作",
+    "cat": "生活服務與互動產品",
+    "num": 67,
+    "links": [
+      {
+        "url": "https://quantum-oracle-phi.vercel.app/",
+        "label": "開啟作品"
+      }
+    ],
+    "detail": {
+      "problem": "同一組輸入如果跨過節氣或深夜換日的界線，推導出的日期與卦象說明就可能不同。",
+      "approach": "我用獨立函式處理曆法與爻位變化，再從計算結果整理可核對的事實。文字解讀沿用這些資料，模型無法回應時仍可顯示按規則產生的內容。",
+      "proof": "Vitest 案例涵蓋立春前後一秒、晚間十一點換日及本卦到變卦的映射。",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Vitest",
+        "lunar-javascript"
+      ],
+      "photo": "Quantum Oracle 提問介面。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "web",
+    "title": "創意網站互動研究",
+    "content": "拆解 12 組網站案例的版面、捲動節奏與互動，保留可修改的研究版本，原站視覺設計歸各作者。",
+    "tech": "CSS／動態設計",
+    "state": "重製研究",
+    "cat": "互動教學、動態與 3D",
+    "num": 71,
+    "links": [
+      {
+        "url": "https://sinking-into-dither-2026-col60unsf-rainlin009-8767s-projects.vercel.app/",
+        "label": "抖色研究"
+      },
+      {
+        "url": "https://igloo-inc-study-groeibws4-rainlin009-8767s-projects.vercel.app/",
+        "label": "Igloo 研究"
+      }
+    ],
+    "detail": {
+      "problem": "看到一段精細的動態設計，我想知道哪些細節來自鏡頭、材質，哪些來自使用者捲動或拖曳。",
+      "approach": "我按案例保留參考畫面、可編輯版本與觀察紀錄。例如在漩渦場景裡，我用 Three.js 建立木船與海面，再用 GLSL 讓抖色紋理跟著表面移動。",
+      "proof": "整理了 12 組互動研究，逐案區分自行重建的場景與沿用原站程式、素材的觀察版本。",
+      "stack": [
+        "Three.js",
+        "GLSL",
+        "WebGL",
+        "SCSS",
+        "Gulp"
+      ],
+      "photo": "以 Yarik 的設計為參考，自行重建水面抖色效果。原站設計歸原作者。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "order",
+    "title": "派對點單與備料",
+    "content": "將掃碼點單、吧台出單、取餐看板串在一起，依配方與份量估算備料及採購需求。",
+    "tech": "Web App／流程設計",
+    "state": "實作",
+    "cat": "生活服務與互動產品",
+    "num": 61,
+    "links": [
+      {
+        "url": "https://github.com/smallma/party-drink-order",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "籌備活動時，菜單或預估杯數一改，採購清單也得跟著重算。到了現場，客人和吧台想看到的資訊又不同。",
+      "approach": "我把預估杯數依品項權重分配，再按配方加總共用原料，納入備用量並按包裝單位進位。客人用手機下單，吧台處理製作順序，取餐看板顯示可領取的品項。",
+      "proof": "測試案例涵蓋配方用量、包裝進位、庫存可售狀態與取餐通知。",
+      "stack": [
+        "JavaScript",
+        "Node.js",
+        "node:test",
+        "QR Code"
+      ],
+      "photo": "派對點單系統的手機菜單，畫面未送出訂單。"
+    },
+    "portrait": true,
+    "featured": false,
+    "github": true
+  },
+  {
+    "key": "game",
+    "title": "行動版機器人遊戲",
+    "content": "調整玩家角色置中、視角跟隨和觸控配置，測試同時移動與操作按鍵的手感。",
+    "tech": "WebGL／多點觸控",
+    "state": "互動原型",
+    "cat": "互動教學、動態與 3D",
+    "num": 75,
+    "links": [
+      {
+        "url": "https://github.com/smallma/mazinger-photon-city",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "在手機上移動角色時，如果鏡頭持續追著場上的另一個目標轉，玩家很容易失去自己的位置。",
+      "approach": "我讓觸控版鏡頭以玩家為中心，依畫面比例調整距離，移動時維持觀察方向，停下後再平滑轉向。左右手的控制區分開處理，底部預留螢幕安全區。",
+      "proof": "保留手機鏡位與觸控對照紀錄，成果範圍為操作設計與視角控制原型。",
+      "stack": [
+        "Three.js",
+        "WebGL",
+        "JavaScript",
+        "多點觸控"
+      ],
+      "steps": [
+        "追蹤角色位置",
+        "配置觸控按鍵",
+        "測試多點操作"
+      ]
+    },
+    "featured": false,
+    "github": true
+  },
+  {
+    "key": "fleet",
+    "title": "Wander-Fleet 共乘安排",
+    "content": "以微縮車輛呈現座位和乘客，讓同行者調整人車分配，直接從畫面確認剩餘座位。",
+    "tech": "Next.js／TypeScript",
+    "state": "實作",
+    "cat": "生活服務與互動產品",
+    "num": 62,
+    "links": [
+      {
+        "url": "https://github.com/smallma/all-aboard",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "多人分車出遊，臨時換一部車，就得重新核對司機、座位和同行裝備。",
+      "approach": "我把車輛、乘客與裝備分開記錄，讓使用者在車輛圖上拖放調整。產生出發通知時，依每台車整理司機、乘客、停靠點和裝備，再列出還沒分配的項目。",
+      "proof": "已實作分車編輯與文字匯出，可將同一份安排貼到通訊群組。",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "React"
+      ],
+      "steps": [
+        "新增車輛",
+        "分配乘客",
+        "核對剩餘座位"
+      ]
+    },
+    "featured": false,
+    "github": true
+  },
+  {
+    "key": "deps",
+    "title": "跨專案依賴更新",
+    "content": "盤點個人帳號的 62 個儲存庫，為 33 個專案建立修補分支並逐一核對遠端版本。範圍止於分支驗證。",
+    "tech": "GitHub／Dependabot",
+    "state": "維護",
+    "cat": "品質工程與資料檢查",
+    "num": 13,
+    "links": [
+      {
+        "url": "https://github.com/smallma/react-image-compare-psnr-ssim/commit/9e64947e3c364af3ae7c96042f581ba0e9ce4893",
+        "label": "GitHub 修補範例"
+      }
+    ],
+    "detail": {
+      "problem": "個人專案分散在多個儲存庫，有些未啟用自動告警，單靠通知很難知道哪些專案需要更新。",
+      "approach": "我先盤點 62 個儲存庫，交叉檢查可取得的套件清單、鎖檔與告警版本範圍。需要調整的專案各自建立修補分支，再逐一比對遠端和本機的提交版本。",
+      "proof": "33 個修補分支都完成遠端版本核對，預設分支的告警狀態仍以後續合併與重新計算為準。",
+      "stack": [
+        "GitHub",
+        "Dependabot",
+        "npm audit",
+        "OSV",
+        "Git"
+      ],
+      "steps": [
+        "盤點相依套件",
+        "分支修補",
+        "核對版本"
+      ]
+    },
+    "featured": false,
+    "github": true
+  },
+  {
+    "key": "finance",
+    "title": "行情研究儀表板",
+    "content": "整理市場資料來源與技術指標的介面，探索資料匯入、訊號呈現及來源替換。研究範圍限於工具功能。",
+    "tech": "資料整合／視覺化",
+    "state": "研究原型",
+    "cat": "生活服務與互動產品",
+    "num": 69,
+    "links": [
+      {
+        "url": "https://github.com/smallma/tw-stock-research",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "不同行情服務對日期、成交量和缺值的定義不同，資料有誤時，圖表也可能顯示出看似合理的結果。",
+      "approach": "我整理資料來源、指標計算和前端顯示的分工，以 TypeScript 定義共用欄位。串接行情時用 Zod 檢查回傳結構，讓開發者能區分網路錯誤與欄位異常。",
+      "proof": "研究原型保留轉折點、型態和評分規則的測試案例，未評估實際交易績效。",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "Zod",
+        "Zustand"
+      ],
+      "steps": [
+        "整理資料來源",
+        "建立指標",
+        "視覺化呈現"
+      ]
+    },
+    "featured": false,
+    "github": true
+  },
+  {
+    "key": "token",
+    "title": "Multi Token Bar 用量選單",
+    "content": "在 macOS 選單列切換多個帳號的用量資訊，處理小工具更新、顯示與狀態保存。",
+    "tech": "Swift／macOS",
+    "state": "實作",
+    "cat": "AI 工作流與開發工具",
+    "num": 29,
+    "links": [
+      {
+        "url": "https://github.com/smallma/multi-token-bar",
+        "label": "GitHub 原始碼"
+      }
+    ],
+    "detail": {
+      "problem": "同時使用多個開發助理時，工作和個人帳號的剩餘額度分散在不同視窗，很難快速分辨。",
+      "approach": "我在 macOS 選單列整合各服務的用量資訊，讓使用者逐一命名帳號、切換顯示。隱藏的帳號仍保留在設定頁，可再打開，也能調整自動更新頻率。",
+      "proof": "工具支援 Claude、Codex 與 GitHub Copilot，提供 1、5、15 分鐘三種更新間隔。",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "macOS"
+      ],
+      "steps": [
+        "讀取用量",
+        "切換帳號",
+        "更新選單列"
+      ]
+    },
+    "featured": false,
+    "github": true
+  },
+  {
+    "key": "btc",
+    "title": "比特幣白皮書互動導讀",
+    "content": "將技術內容翻成正體中文，以分鏡和可調整參數的機率示範，解釋交易確認與共識的關係。",
+    "tech": "JavaScript／互動教學",
+    "state": "教材",
+    "cat": "互動教學、動態與 3D",
+    "num": 70,
+    "links": [
+      {
+        "url": "https://bitcoin-whitepaper-zh.vercel.app/",
+        "label": "互動導讀"
+      }
+    ],
+    "detail": {
+      "problem": "白皮書裡的兩種機率很容易混在一起。讀者需要分辨已落後若干區塊時的追趕機率，以及等待交易確認期間的風險。",
+      "approach": "我把兩個問題寫成各自可調參數的計算函式，並讓分鏡可以暫停和回看。處理很小的機率時直接累加卜瓦松分布的尾端，減少浮點數相減造成的精度損失。",
+      "proof": "已整理正體中文導讀、逐幕播放器與互動計算範例，讀者可改變算力占比和確認數比較結果。",
+      "stack": [
+        "JavaScript",
+        "ES Modules",
+        "卜瓦松分布",
+        "HTML"
+      ],
+      "photo": "比特幣白皮書互動導讀及章節索引。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "anura",
+    "title": "ANURA 互動青蛙",
+    "content": "將參考影片拆成 240 張 WebP 影格，讓青蛙的視線跟著滑鼠移動或手機傾斜角度改變。",
+    "tech": "Canvas／裝置感測",
+    "state": "互動實作",
+    "cat": "互動教學、動態與 3D",
+    "num": 79,
+    "links": [
+      {
+        "url": "https://anura-interactive-frog-cu1002en9-rainlin009-8767s-projects.vercel.app/",
+        "label": "互動示範"
+      }
+    ],
+    "detail": {
+      "problem": "讓青蛙跟著視線移動時，使用者可能隨時改變方向，影片按時間播放的方式很難即刻回應。",
+      "approach": "我把十秒素材均勻重採樣為 240 張 WebP，先載入正視畫面，再依游標或裝置角度選出要繪製的影格。缺幀時尋找最近的可用畫面，感測器未授權時仍可滑動控制。",
+      "proof": "交付 Canvas 互動頁、影格產生與連續性檢查腳本，並提供鍵盤操作和減少動態模式。",
+      "stack": [
+        "Canvas",
+        "WebP",
+        "JavaScript",
+        "Device Orientation"
+      ],
+      "steps": [
+        "擷取影格",
+        "映射游標方向",
+        "補齊缺幀"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "palm",
+    "title": "小六壬互動教學",
+    "content": "用掌上位置和逐步操作呈現傳統推算規則，讓讀者可以換一組輸入重走流程。",
+    "tech": "JavaScript／圖解",
+    "state": "教材",
+    "cat": "生活服務與互動產品",
+    "num": 68,
+    "links": [
+      {
+        "url": "https://xiao-liu-ren-handbook.vercel.app/",
+        "label": "開啟教學"
+      }
+    ],
+    "detail": {
+      "problem": "用手掌位置教傳統推算時，讀者容易忘記下一輪要從哪一格繼續。",
+      "approach": "我把三個輸入各自拆成起點、步數、經過的位置和終點，前一輪的終點直接成為下一輪起點。遇到整除時保留完整步數，讓畫面能按規則逐步演示。",
+      "proof": "交付包含推算模組和掌位圖解的靜態教材，可更換數字重走三輪。",
+      "stack": [
+        "JavaScript",
+        "ES Modules",
+        "HTML",
+        "CSS"
+      ],
+      "photo": "小六壬輸入與逐步教學。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "draw",
+    "title": "簡報順序抽籤",
+    "content": "把名單、抽籤與報告順序放在同一頁，保留既有抽籤流程並調整手機操作。",
+    "tech": "JavaScript／RWD",
+    "state": "維護",
+    "cat": "團隊管理與工程協作",
+    "num": 24,
+    "links": [
+      {
+        "url": "https://draw-lots-nine.vercel.app/",
+        "label": "試用原版"
+      }
+    ],
+    "detail": {
+      "problem": "會議現場常有人臨時加入或缺席，若名單已改但抽籤結果仍留在畫面上，主持人可能複製到舊順序。",
+      "approach": "我保留原有抽籤流程，加入重複姓名提醒與名單異動時清除舊結果的規則。洗牌使用瀏覽器的亂數來源，抽籤期間鎖定操作，也提供快速揭曉及減少動態效果的選項。",
+      "proof": "新版已完成桌機與手機版面檢查，功能修改保留在本機版本。",
+      "stack": [
+        "JavaScript",
+        "Web Crypto API",
+        "Fisher–Yates 洗牌",
+        "響應式設計"
+      ],
+      "photo": "手機版調整後的本機測試畫面，使用 A、B 範例名單。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "pet",
+    "title": "桌面角色動作圖集",
+    "content": "把不同姿勢整理成逐格圖集，檢查透明邊界、動作連續性和角色在桌面上的顯示位置。",
+    "tech": "Sprite／動態設計",
+    "state": "素材製作",
+    "cat": "桌面應用與裝置整合",
+    "num": 59,
+    "links": [
+      {
+        "url": "https://pet-art-guide.vercel.app/",
+        "label": "查看製作規格"
+      }
+    ],
+    "detail": {
+      "problem": "桌面角色從待機切換到跑跳時，若每格留白不同，角色的位置就會突然偏移。",
+      "approach": "我用相同的格線整理各組姿勢，另外輸出動作預覽，對照起跳和落地位置。檢查程式逐格記錄有效像素、透明區底色與邊緣殘色。",
+      "proof": "擴充版圖集為 8 欄、11 列的 RGBA PNG，驗證紀錄顯示透明區殘色像素為零。",
+      "stack": [
+        "Python",
+        "PNG",
+        "RGBA",
+        "Sprite Sheet"
+      ],
+      "photo": "桌面角色動作與繪製規格的說明頁。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "aem",
+    "title": "AEM 產品頁模組化",
+    "content": "帶隊開發 20 多個共用模組，與同事合做混合式區塊，讓編輯者保有修改空間，也能嵌入客製互動。",
+    "tech": "AEM EDS／Universal Editor",
+    "state": "帶隊與實作",
+    "cat": "前端架構與內容平台",
+    "num": 1,
+    "links": [],
+    "detail": {
+      "problem": "產品團隊希望自行更新文案和圖片，遇到特殊動畫又需要前端客製。兩種需求必須能在同一頁共存。",
+      "approach": "我先和需求端確認哪些版型能跨產品共用，安排團隊優先開發。我和同事共同製作混合式區塊，依編輯、預覽和發布狀態決定何時載入客製內容，也修正了編輯器打不開設定面板的問題。",
+      "proof": "我帶領團隊開發了 20 多個共用模組，也支援內容編輯者在雙欄版面直接新增和編輯卡片。",
+      "stack": [
+        "Adobe Experience Manager",
+        "Edge Delivery Services",
+        "Universal Editor",
+        "JavaScript"
+      ],
+      "steps": [
+        "盤點共用版型",
+        "設定編輯欄位",
+        "整合客製互動"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "qa",
+    "title": "AI 輔助產品頁驗收",
+    "content": "把三種尺寸、互動與 GA4 驗證串成同一流程。單頁基準為 36 分 10 秒，調整後三輪中位數為 28 分 48 秒。",
+    "tech": "Chrome／Python／GA4",
+    "state": "流程與實測",
+    "cat": "品質工程與資料檢查",
+    "num": 9,
+    "links": [],
+    "detail": {
+      "problem": "產品頁驗收要跨桌機、平板與手機反覆操作，縮短時間時也要能回答原本測到的互動是否仍有覆蓋。",
+      "approach": "我依實際起訖時間拆解檢測，把能同時執行的取證和報告作業排在一起。每輪重新操作頁面，將事件與標籤逐組比對，再核對素材雜湊與報告縮圖。",
+      "proof": "單頁基準耗時 36 分 10 秒，調整後三輪中位數為 28 分 48 秒，每輪都重現原有 140 組 GA4 事件與標籤，第三輪另有版本調整。",
+      "stack": [
+        "Chrome DevTools",
+        "Node.js",
+        "Python",
+        "GA4",
+        "axe-core"
+      ],
+      "steps": [
+        "三尺寸操作",
+        "核對追蹤事件",
+        "複核報告"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "team",
+    "title": "前端專案與績效平台",
+    "content": "把考核規則做成可試用的系統，發布給前端團隊後，擴充為排程、每日回報與進度追蹤工具。",
+    "tech": "Node.js／Express／SQLite",
+    "state": "管理與實作",
+    "cat": "團隊管理與工程協作",
+    "num": 17,
+    "links": [],
+    "detail": {
+      "problem": "主管需要依專案評核，團隊平時則要知道誰在負責、進度到哪裡，以及哪些工作仍待確認。",
+      "approach": "我先整理計分規則和操作方式，讓主管試用後再向前端團隊發布。後續把案件指派、排程、每日進度、附件和追蹤紀錄串起來，讓成員能從原案件補充工作內容。",
+      "proof": "系統已交付前端團隊，後續增設案件權限、進度回報與附件存取的回歸測試。",
+      "stack": [
+        "Node.js",
+        "Express",
+        "SQLite",
+        "EJS",
+        "Node.js Test Runner"
+      ],
+      "steps": [
+        "建立案件",
+        "安排人力",
+        "回報進度"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "index",
+    "title": "大型網站巡檢台",
+    "content": "彙整 189 份網站地圖和補查網址，建出 91,673 筆不重複索引。選頁等待渲染後檢查購買入口。",
+    "tech": "Node.js／Playwright",
+    "state": "工具",
+    "cat": "品質工程與資料檢查",
+    "num": 10,
+    "links": [],
+    "detail": {
+      "problem": "官網有些購買按鈕要等前端載入資料才出現。若在畫面尚未就緒時就檢查，可能把載入失敗誤判成缺少按鈕。",
+      "approach": "我先整理網站地圖與導覽連結，去除重複並記錄補查來源。選定頁面後，Playwright 會等候內容就緒、捲動載入圖片，再檢查購買與通路入口，遇到限流則保留待確認狀態。",
+      "proof": "一次索引作業從 189 份網站地圖取得 91,630 筆網址，另補查 43 筆，合計 91,673 筆可供選頁巡檢。",
+      "stack": [
+        "Node.js",
+        "Playwright",
+        "Chromium",
+        "Sitemap"
+      ],
+      "steps": [
+        "彙整網站地圖",
+        "去除重複網址",
+        "巡檢購買入口"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "hear",
+    "title": "HearLocal 本機逐字稿與翻譯",
+    "content": "先顯示語音草稿，等段落定稿才翻譯，避免舊譯文蓋掉新內容。中、日、英處理均在本機執行。",
+    "tech": "Swift／C++／Whisper",
+    "state": "實作",
+    "cat": "AI 工作流與開發工具",
+    "num": 27,
+    "links": [],
+    "detail": {
+      "problem": "一段話尚未講完，辨識內容就可能多次變動。每個草稿都送去翻譯，會讓字幕反覆改寫，讀者也容易看錯原句。",
+      "approach": "我讓 Whisper 先回傳文字草稿，再依停頓擷取完整音訊重辨識。段落定稿後，才交給本機翻譯模型處理，全文重譯會另存副本，方便對照原始紀錄。",
+      "proof": "在 Apple Silicon 測試兩輪中日英合成串流，首段逐字稿分別約 3.86 秒與 4.89 秒出現，未計模型準備時間。",
+      "stack": [
+        "Swift",
+        "ScreenCaptureKit",
+        "whisper.cpp",
+        "llama.cpp",
+        "Metal"
+      ],
+      "photo": "HearLocal 字幕測試，使用合成內容檢查定稿與延遲翻譯。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "scroll",
+    "title": "Vivobook 捲動效能",
+    "content": "從瀏覽器效能紀錄追查捲動卡頓，將反覆改變版面高度的動畫改成固定高度裁切，處理斷點重設。",
+    "tech": "Performance／CSS",
+    "state": "效能調校",
+    "cat": "產品網站與商務交付",
+    "num": 36,
+    "links": [],
+    "detail": {
+      "problem": "影片隨使用者捲動從中央展開，接著淡出並帶入標題。逐格改變容器高度會連帶影響後方內容的位置。",
+      "approach": "我先用瀏覽器效能紀錄追查重新排版的時機，再為各尺寸設定固定高度，改用裁切範圍控制展開效果。影片尚在跳轉時先保存最新目標時間，減少連續捲動造成的重複定位。",
+      "proof": "實作涵蓋桌機、平板與手機三組高度設定，以及跨尺寸時的動畫狀態重設。",
+      "stack": [
+        "JavaScript",
+        "Anime.js",
+        "CSS clip-path",
+        "Chrome DevTools"
+      ],
+      "steps": [
+        "記錄捲動效能",
+        "找出重排來源",
+        "固定高度裁切"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "edm",
+    "title": "EDM Studio 電子報編輯器",
+    "content": "讓內容同事以模組組信、保存專案，在瀏覽器產生郵件 HTML。已提供試用，各家收信端的顯示仍需分開驗證。",
+    "tech": "MJML／Vite",
+    "state": "試用",
+    "cat": "影像、設計與內容工具",
+    "num": 43,
+    "links": [],
+    "detail": {
+      "problem": "內容同事需要反覆調整電子報的圖文順序與版型，也要能保存半成品，等素材補齊後接著編輯。",
+      "approach": "我將標題、圖表、產品卡等內容拆成可拖曳模組，在瀏覽器用 MJML 產生郵件 HTML。專案另存 JSON，匯出前列出缺圖和未填連結，讓編輯者能先修正內容。",
+      "proof": "編輯器提供 17 種模組供試用，各收信軟體的顯示仍需個別驗證。",
+      "stack": [
+        "MJML",
+        "Vite",
+        "JSON",
+        "HTML"
+      ],
+      "photo": "EDM Studio 的編輯器畫面，使用虛構的城市散步電子報示範。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "motion",
+    "title": "Motion Camera 手機運鏡",
+    "content": "用手機調整 Blender 虛擬攝影機的鏡位、焦距與鎖軸，提供錄製和一鍵回到初始視角的操作。",
+    "tech": "Blender／Python",
+    "state": "原型",
+    "cat": "桌面應用與裝置整合",
+    "num": 54,
+    "links": [],
+    "detail": {
+      "problem": "用手機試拍虛擬鏡頭時，導演需要回到美術設定的起始鏡位，也要能保留前一次運鏡。",
+      "approach": "我把攝影機第一次連線的位置、角度和焦距存成基準，復位時以手機當下姿勢重新校正。每次錄製分開保存運鏡與焦距的關鍵影格，收到 Blender 回應後才顯示錄製中。",
+      "proof": "以合成手機姿勢連接 Blender 4.3.2，檢查播放中復位、保留前次動畫與再次錄製等八個情境。",
+      "stack": [
+        "Blender",
+        "Python",
+        "TypeScript",
+        "Node.js"
+      ],
+      "photo": "Motion Camera 控制台與測試場景。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "schedule",
+    "title": "人力與時程解析",
+    "content": "把工作表轉成可調整的排程，以工作日和人力判斷衝突，處理短時數需求及請假帶來的排程變化。",
+    "tech": "試算表／排程",
+    "state": "工具",
+    "cat": "團隊管理與工程協作",
+    "num": 18,
+    "links": [],
+    "detail": {
+      "problem": "幾個案件的總工時看起來排得下，期限若集中在同幾天，仍可能出現人力衝突。",
+      "approach": "我把 Excel 與 Google 試算表中的任務轉成逐日工作量，在各自期限內依序扣除每天可用工時。排不下的工作會列出衝突日期及當天已占用時數的任務，方便查找可調動的人員。",
+      "proof": "工具提供警示報表、空閒時間表、新案試排與調配建議四種檢視。",
+      "stack": [
+        "JavaScript",
+        "SheetJS",
+        "Google Sheets",
+        "CSV"
+      ],
+      "steps": [
+        "解析工作表",
+        "計算可用工時",
+        "標示排程衝突"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "camera",
+    "title": "Camera Monitor 攝影機控制台",
+    "content": "排查開機時解析度被重設的原因，加入手動對焦與亮度調整。實機驗證 2592 × 1944 照片及 720p 錄影。",
+    "tech": "Swift／AVFoundation",
+    "state": "實機驗證",
+    "cat": "桌面應用與裝置整合",
+    "num": 53,
+    "links": [],
+    "detail": {
+      "problem": "拍文件時，預覽選了高解析度，攝影機啟動後卻可能切回預設格式。使用者也需要看清指定區域的小字。",
+      "approach": "我在取像工作階段啟動後重新套用原生格式，再核對實際影像尺寸。點選預覽時會排除黑邊、換算影像座標，透過 UVC 逐步調焦並比較局部對比，取消時還原設定。",
+      "proof": "實機讀回 2592 × 1944 的 JPEG，並以 FFmpeg 完整解碼 720p 錄影檔。",
+      "stack": [
+        "Swift",
+        "AVFoundation",
+        "IOKit",
+        "UVC",
+        "FFmpeg"
+      ],
+      "steps": [
+        "設定影像格式",
+        "對焦與取像",
+        "核對輸出檔"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "phone",
+    "title": "Zenfone 產品互動",
+    "content": "修正產品預覽空白問題。由 GSAP 控制進度、Web Animations API 處理卡片變形，保留進場和旋轉效果。",
+    "tech": "GSAP／RWD",
+    "state": "實作",
+    "cat": "產品網站與商務交付",
+    "num": 40,
+    "links": [],
+    "detail": {
+      "problem": "手機產品頁的卡片需要跟著捲動依序旋轉，預覽時卻有卡片空白。修正時也要顧及反向捲動與影片切換。",
+      "approach": "我用 GSAP 和 ScrollTrigger 控制進度及緩動，將卡片變形交給暫停中的原生動畫，依捲動位置更新播放時間。遇到不支援原生動畫的環境，則切換到 GSAP 時間軸。",
+      "proof": "修正範圍涵蓋第一張卡片進場、後續三次轉動與正反向切換影片的觸發時機。",
+      "stack": [
+        "GSAP",
+        "ScrollTrigger",
+        "Web Animations API"
+      ],
+      "steps": [
+        "讀取捲動進度",
+        "更新卡片角度",
+        "同步切換影片"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "a11y",
+    "title": "鍵盤與報讀驗收",
+    "content": "檢查輪播、頁籤和影片控制項的焦點順序、可見標籤及報讀行為，將發現帶回共用元件修正。",
+    "tech": "WCAG／ARIA",
+    "state": "維護",
+    "cat": "品質工程與資料檢查",
+    "num": 15,
+    "links": [],
+    "detail": {
+      "problem": "輪播切換後，鍵盤焦點可能還留在已移出畫面的卡片，報讀軟體也可能持續播報背景切換。",
+      "approach": "我依當下可見範圍更新卡片的焦點與報讀狀態。若即將隱藏的卡片仍有焦點，先將焦點移至可見項目，再隱藏舊項目，並移除重複的輪播播報。",
+      "proof": "修正涵蓋共用輪播卡片的焦點管理與頁籤語意結構，範圍限於元件層級。",
+      "stack": [
+        "JavaScript",
+        "Swiper",
+        "WAI-ARIA",
+        "鍵盤操作"
+      ],
+      "steps": [
+        "鍵盤巡覽",
+        "檢查焦點與報讀",
+        "修正共用元件"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "translation",
+    "title": "多語系欄位設定工具",
+    "content": "掃描元件的編輯欄位，提供團隊勾選翻譯範圍，產出可交接的翻譯規則，涵蓋圖片替代文字。",
+    "tech": "Schema／XML",
+    "state": "工具",
+    "cat": "前端架構與內容平台",
+    "num": 3,
+    "links": [],
+    "detail": {
+      "problem": "同一個欄位可能出現在好幾個編輯面板，人工整理翻譯設定時容易重複登記，或漏掉圖片替代文字。",
+      "approach": "我讓工具掃描元件的欄位定義，將同一資源類型下的同名欄位合併勾選。多人一起更新時，工具會定期同步，並在寫入前比對版本，減少互相覆蓋。",
+      "proof": "支援匯入既有規則，團隊可在瀏覽器預覽、複製或下載更新後的 XML。",
+      "stack": [
+        "AEM EDS",
+        "Node.js",
+        "MongoDB",
+        "XML"
+      ],
+      "steps": [
+        "掃描元件",
+        "選擇翻譯欄位",
+        "匯出規則"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "notify",
+    "title": "進度通知與案件同步",
+    "content": "把案件狀態、異動與待處理工作串進 Teams，讓成員從通知回到對應案件，保留同步與補登流程。",
+    "tech": "Teams／API",
+    "state": "整合",
+    "cat": "團隊管理與工程協作",
+    "num": 19,
+    "links": [],
+    "detail": {
+      "problem": "案件有新回報時，主管需要直接找到原本的對話。多人訂閱同一則通知時，其中一人傳送失敗也不應中斷進度儲存。",
+      "approach": "我把通知連到對應案件或成員對話，依訂閱與權限決定收件範圍。傳送結果逐人記錄，只重送失敗的收件人，並讓管理者能在頁面追蹤異常。",
+      "proof": "回歸測試涵蓋取消訂閱、單一收件人失敗、補送與交易回復時停止通知等情境。",
+      "stack": [
+        "Microsoft Teams",
+        "Node.js",
+        "HTTP API",
+        "SQLite"
+      ],
+      "steps": [
+        "辨識案件異動",
+        "推送通知",
+        "回到案件"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "module",
+    "title": "模組需求與權限平台",
+    "content": "讓提案人從模組範例建立需求，保留來源與截圖。提案人、開發與管理者依權限查看案件。",
+    "tech": "Python／SQLite",
+    "state": "實作",
+    "cat": "前端架構與內容平台",
+    "num": 4,
+    "links": [],
+    "detail": {
+      "problem": "同一個模組可以有多種排版，需求單只寫模組名稱，開發者很難知道提案人當時選的是哪個版本。",
+      "approach": "我讓提案人從實際範例建立案件，把選用的配置、來源版本和截圖一起保存。清單和截圖原檔使用同一套角色權限，提案人只看自己的案件，開發者可跨案件查閱。",
+      "proof": "本機版已支援從指定 Git 版本讀取模組定義與樣式，並以 SQLite 保存案件。",
+      "stack": [
+        "Python",
+        "SQLite",
+        "Git",
+        "AEM"
+      ],
+      "steps": [
+        "選用模組",
+        "提交需求",
+        "依權限追蹤"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "offline",
+    "title": "內容頁離線匯出",
+    "content": "把已取得存取權的頁面與相依資源打包，用本機環境重現版面，支援離線比對。",
+    "tech": "HTML／資源管理",
+    "state": "工具",
+    "cat": "前端架構與內容平台",
+    "num": 6,
+    "links": [],
+    "detail": {
+      "problem": "用瀏覽器另存預覽頁時，捲動後才出現的圖片、其他頁籤的內容和本機缺少的樣式都可能遺漏。",
+      "approach": "我把匯出功能做成 Chrome 擴充套件，讓使用者從已登入的分頁操作。匯出前可選擇捲動載入素材或保留當下狀態，再把頁面、樣式、字型與可取得的影音整理成 ZIP。",
+      "proof": "解壓縮後可在支援的版型操作輪播、頁籤與選色，匯出報告會列出缺漏資源，需要遠端服務的功能則保留原站連結。",
+      "stack": [
+        "Chrome Extension",
+        "JavaScript",
+        "HTML",
+        "ZIP"
+      ],
+      "steps": [
+        "取得授權頁面",
+        "整理相依資源",
+        "離線重現"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "template",
+    "title": "跨產品共用網頁模板",
+    "content": "調整輪播與賣點卡片，支援影片內容、切換播放和舊版圖片，讓既有產品頁沿用共用元件。",
+    "tech": "JavaScript／RWD",
+    "state": "維護",
+    "cat": "前端架構與內容平台",
+    "num": 7,
+    "links": [],
+    "detail": {
+      "problem": "共用賣點卡片原有大量圖片版內容，加入影片後還要處理切換卡片、播放結束和重播按鈕的狀態。",
+      "approach": "我參與維護共用模板，依內容設定決定輸出影片或圖片，讓舊資料沿用原本的顯示方式。影片由共用播放元件管理，播放、暫停及結束時分別更新控制按鈕。",
+      "proof": "模板中保留逐張卡片的影片設定、替代文字和可辨識的播放控制名稱。",
+      "stack": [
+        "JavaScript",
+        "Pug",
+        "HTML Video",
+        "響應式設計"
+      ],
+      "steps": [
+        "統整共用版型",
+        "設定影音行為",
+        "跨機種沿用"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "guard",
+    "title": "Agent Guard 與 Sentinel",
+    "content": "分別製作受控啟動器和狀態列觀察工具，提供離線工作環境，清楚標示各自能涵蓋的操作。",
+    "tech": "Python／macOS",
+    "state": "原型",
+    "cat": "AI 工作流與開發工具",
+    "num": 31,
+    "links": [],
+    "detail": {
+      "problem": "讓開發助理處理檔案前，使用者需要知道哪些操作可以觀察，以及哪些工作可以放心拿副本試做。",
+      "approach": "我用 Python 做受控啟動器，將限制套用到由它啟動的程序。另一個 macOS 狀態列工具提供活動摘要和離線 Linux 工作區，選取的資料以一次性副本帶入，執行後只取回文字結果。",
+      "proof": "狀態列工具完成 69 項測試，其中 7 項使用真實虛擬機，確認修改副本後主機原檔的雜湊值維持一致。",
+      "stack": [
+        "Python",
+        "Swift",
+        "Virtualization.framework",
+        "Linux"
+      ],
+      "photo": "Sentinel 功能與適用範圍說明頁。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "sticker",
+    "title": "STKR 貼圖製作室",
+    "content": "支援單張重做、版本回復與整包備份。瀏覽器下載後解包核對，另用 Pillow 解碼 12 幀 APNG。生成服務採模擬測試。",
+    "tech": "React／Vite／APNG",
+    "state": "實作與驗證",
+    "cat": "影像、設計與內容工具",
+    "num": 45,
+    "links": [],
+    "detail": {
+      "problem": "一組動態貼圖做好之後，往往只有某張的文字或姿勢需要修改，創作者仍要能找回上一版並確認整包檔案完整。",
+      "approach": "我把逐張提示、角色參考和歷次輸出保存在專案裡，讓創作者能指定單張重做或退回舊版。匯出後從瀏覽器下載實際備份包，再解開核對圖片、提示與專案紀錄。",
+      "proof": "用 Pillow 獨立解碼出 12 幀、總長 2 秒的 APNG，生成服務以模擬回應測試。",
+      "stack": [
+        "React",
+        "Vite",
+        "APNG",
+        "Pillow",
+        "ZIP"
+      ],
+      "steps": [
+        "調整單張",
+        "匯出貼圖",
+        "驗證備份"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "bridge",
+    "title": "本機工具轉接服務",
+    "content": "讓命令列工具接受應用程式送來的請求，以串流方式回傳結果，驗證不同客戶端的整合路徑。",
+    "tech": "CLI／SSE",
+    "state": "原型",
+    "cat": "AI 工作流與開發工具",
+    "num": 33,
+    "links": [],
+    "detail": {
+      "problem": "既有應用程式使用對話 API，本機開發工具卻只接受命令列輸入，兩邊傳遞工具呼叫與結果的方式也不同。",
+      "approach": "我做了一個只接受本機連線的轉接服務，將對話與工具定義轉成命令列可接收的格式。收到結構化結果後，核對工具名稱與參數，再將結果封裝成 JSON 或分段回傳的 SSE 事件。",
+      "proof": "以實際客戶端搭配模擬命令列回應，完成工具呼叫、結果回傳與第二輪對話的離線測試。",
+      "stack": [
+        "Python",
+        "JSON Schema",
+        "SSE",
+        "Claude Code CLI",
+        "Hermes Agent"
+      ],
+      "steps": [
+        "接收請求",
+        "執行本機工具",
+        "串流回傳"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "memory",
+    "title": "Memory Ops 知識同步看板",
+    "content": "整合 Obsidian、OpenViking 與開發助理的同步概況，分開顯示資料狀態、可靠性與評測進度。",
+    "tech": "React／TypeScript",
+    "state": "原型",
+    "cat": "AI 工作流與開發工具",
+    "num": 28,
+    "links": [],
+    "detail": {
+      "problem": "團隊把筆記同步給開發助理之後，還要知道它能否找對來源，以及找到資料後回答得如何。",
+      "approach": "我把同步狀態、檢索測試和模型回答分成三個檢查步驟。每道題保留預期來源與實際排名，再按是否啟用記憶，比較答對率、平均耗時及用量。",
+      "proof": "看板原型可分別呈現第一名與前三名命中率，並標示回答測試尚未開始、進行中或已完成。",
+      "stack": [
+        "React",
+        "TypeScript",
+        "OpenViking",
+        "Obsidian"
+      ],
+      "steps": [
+        "同步筆記",
+        "測試檢索",
+        "比較回答"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "companion",
+    "title": "本機語音助理",
+    "content": "在 Apple Silicon 驗證語音辨識和語音合成模型載入，完成控制服務測試。真人多輪對話仍待驗證。",
+    "tech": "MLX／Whisper／TTS",
+    "state": "元件驗證",
+    "cat": "桌面應用與裝置整合",
+    "num": 56,
+    "links": [],
+    "detail": {
+      "problem": "語音辨識、語言模型和語音合成要在同一台 Mac 上運作，需要先找出每一段能否獨立啟動。",
+      "approach": "我分別核對模型檔案雜湊、執行 Whisper 空音訊轉錄，並在 MLX 上載入語音合成權重。控制服務限定本機連線，啟動前可檢查必要元件。",
+      "proof": "控制服務四項單元測試通過，真人多輪對話、插話取消和回應延遲仍待驗證。",
+      "stack": [
+        "Python",
+        "Apple Silicon",
+        "MLX",
+        "Whisper",
+        "Qwen3-TTS"
+      ],
+      "steps": [
+        "載入語音模型",
+        "辨識語音",
+        "合成語音"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "lab",
+    "title": "前端模組互動教材",
+    "content": "把元件、程式與解說並列。建置報告收錄 75 個教學入口與 615 份來源檔，方便從畫面追查行為。",
+    "tech": "JavaScript／文件工程",
+    "state": "教材",
+    "cat": "前端架構與內容平台",
+    "num": 5,
+    "links": [],
+    "detail": {
+      "problem": "新成員讀元件原始碼時，一行函式呼叫往往要跨好幾個檔案，才能查清楚預設值和畫面行為。",
+      "approach": "我把原始碼和解說並排，讓讀者從函式用途一路查到單行參數、預設值與呼叫來源。手機改用分頁切換，並提供可直接連到特定段落的網址。",
+      "proof": "建置與驗證報告收錄 75 個教學入口、615 份來源檔，並核對 2,893 個 JavaScript 函式。",
+      "stack": [
+        "JavaScript",
+        "Python",
+        "HTML",
+        "靜態分析"
+      ],
+      "steps": [
+        "索引元件",
+        "對照程式碼",
+        "追查呼叫來源"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "walk",
+    "title": "庭院即時漫遊",
+    "content": "把庭院資產放入瀏覽器 3D 場景，調整視角和行走路徑，檢視場景尺度及材質呈現。",
+    "tech": "Three.js／WebGL",
+    "state": "研究原型",
+    "cat": "互動教學、動態與 3D",
+    "num": 72,
+    "links": [],
+    "detail": {
+      "problem": "參考圖只呈現庭院的一個角度，走到建築背面、靠近水池時，還需要連續的空間與可信的視角。",
+      "approach": "我把公開復原計畫的基礎模型與水滴動畫轉入 Three.js，依平立面資料補上外圍園路和北庭。原鏡位可見的表面從參考圖取色，其他區域使用近似材質，並為步行模式加入碰撞判斷。",
+      "proof": "完成可在瀏覽器切換原鏡位、俯瞰和步行視角的原型，模型與圖像衍生素材依 CC BY-SA 4.0 標示。",
+      "stack": [
+        "Blender",
+        "Three.js",
+        "WebGL",
+        "Python"
+      ],
+      "photo": "本機庭院漫遊入口。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "reading",
+    "title": "互動技術閱讀器",
+    "content": "依原文段落對照轉換結果，將補充說明和作者原文分開呈現，加入檢查流程以找出漏段與順序錯誤。",
+    "tech": "文件轉換／HTML",
+    "state": "學習研究",
+    "cat": "影像、設計與內容工具",
+    "num": 50,
+    "links": [],
+    "detail": {
+      "problem": "把技術書轉成網頁後，漏掉圖表、段落錯位或補充文字混入原文，都會讓讀者難以回查。",
+      "approach": "我保留 PDF 當作對照來源，將正文與補充註解分開顯示。另寫檢查腳本核對頁碼連續性、目錄、指定原句和圖片引用，並以雜湊值核對不同位置的 PDF 是否相同。",
+      "proof": "檢查規則涵蓋 373 筆頁面紀錄、10 章和附錄，供本機閱讀與轉檔複核。",
+      "stack": [
+        "React",
+        "Vite",
+        "Node.js",
+        "Markdown",
+        "SHA-256"
+      ],
+      "steps": [
+        "抽取原文",
+        "分開補充說明",
+        "比對章節頁碼"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "mac",
+    "title": "Mac 本機影像辨識",
+    "content": "整合攝影機與本機人臉辨識元件，探索在單機環境處理影像與提示的可行性。",
+    "tech": "macOS／電腦視覺",
+    "state": "研究原型",
+    "cat": "桌面應用與裝置整合",
+    "num": 58,
+    "links": [],
+    "detail": {
+      "problem": "攝影機面對光影變化時，單張畫面的辨識結果可能不穩定，頻繁發出提示會干擾使用者。",
+      "approach": "我把臉部定位與特徵比對留在 Mac 上，用連續影格確認同一位置的辨識結果。事件紀錄另設保存期限與容量上限，限制影像累積。",
+      "proof": "完成本機辨識與事件紀錄原型，未量測跨環境辨識準確率。",
+      "stack": [
+        "Python",
+        "macOS",
+        "InsightFace",
+        "ArcFace"
+      ],
+      "steps": [
+        "取得畫面",
+        "本機辨識",
+        "呈現提示"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "event",
+    "title": "國際展會網站",
+    "content": "排查行動裝置捲動卡頓，對照前期直播與聊天整合方式，整理播放器、版面與互動驗收條件。",
+    "tech": "Web Performance／影音",
+    "state": "技術分析",
+    "cat": "產品網站與商務交付",
+    "num": 42,
+    "links": [],
+    "detail": {
+      "problem": "展會頁首屏要同時容納活動標題和倒數資訊，往下還有產品輪播。小螢幕的標題換行與區塊間距都會影響首屏能呈現的資訊。",
+      "approach": "我從手機版捲動表現和各區塊進場時機檢查頁面，將產品卡的淡入效果和購買入口納入檢視。另依手機版畫面調整主標可用寬度與倒數區塊留白。",
+      "proof": "手機版主標寬度上限由 390 調至 440 像素，倒數區上方間距由 40 調至 28 像素。",
+      "stack": [
+        "SCSS",
+        "Pug",
+        "JavaScript",
+        "響應式網頁"
+      ],
+      "steps": [
+        "檢視首屏",
+        "調整標題寬度",
+        "核對區塊間距"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "orbit",
+    "title": "ORBIT 環繞影像",
+    "content": "從參考圖和環拍影片建立逐格互動檢視，拖曳時切換視角。用影像序列呈現環繞效果，保留原始幀供比對。",
+    "tech": "JavaScript／影像序列",
+    "state": "實作",
+    "cat": "影像、設計與內容工具",
+    "num": 47,
+    "links": [],
+    "detail": {
+      "problem": "環拍影片需要讓觀眾停在任意角度觀察細節。若相鄰畫格突然跳動，拖曳時也會出現不連續的感覺。",
+      "approach": "我將每次拖曳的水平位移換算成影格索引，首尾循環銜接，並提供滑桿和手機感應操作。另比較相鄰影格的像素差與附近變化幅度，標出值得回看的位置。",
+      "proof": "可輸出獨立 HTML 檢視器，畫格差異檢查用於找出疑似跳動，物件外觀仍需人工比對。",
+      "stack": [
+        "JavaScript",
+        "Pointer Events",
+        "Sharp",
+        "HTML"
+      ],
+      "photo": "白貓環繞影像的本機逐格檢視。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "take",
+    "title": "TAKE 分鏡工作室",
+    "content": "把腳本拆成鏡頭，整理素材與生成紀錄，讓創作者回到特定鏡頭調整提示和角色連貫性。",
+    "tech": "分鏡／生成工作流",
+    "state": "實作",
+    "cat": "影像、設計與內容工具",
+    "num": 46,
+    "links": [],
+    "detail": {
+      "problem": "從腳本走到分鏡，角色和場景會出現在多個鏡頭。改動其中一張參考圖時，創作者需要知道哪些結果仍可沿用。",
+      "approach": "我把已確認的高解析參考圖固定為素材來源，每格分別保存提示與生成狀態。修改提示後保留舊圖並加上標記，批次處理只補新增或修改的格子。選定的格子備齊後，再於本機合成整張圖。",
+      "proof": "單一素材可規劃最多 24 個格子，支援單格重做與本機合成 PNG。",
+      "stack": [
+        "Vite",
+        "Python",
+        "ComfyUI",
+        "Codex CLI",
+        "Claude Code CLI"
+      ],
+      "steps": [
+        "拆解腳本",
+        "設定鏡頭",
+        "合成分鏡"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "training",
+    "title": "前端 AI 實作工作坊",
+    "content": "用實際產品頁和錯誤案例示範瀏覽器操作與驗證，協助同事導入工具，已有成員沿用批次更新流程。",
+    "tech": "人才培育／技術導入",
+    "state": "帶隊",
+    "cat": "團隊管理與工程協作",
+    "num": 20,
+    "links": [],
+    "detail": {
+      "problem": "同事想把 AI 用在產品頁維護，最需要練習的是如何描述修改範圍，以及怎麼判斷產出的結果能否交付。",
+      "approach": "我安排以實際產品頁、元件和錯誤案例為題的工作坊，示範如何拆分任務、操作瀏覽器與檢查畫面。課後協助同事把重複工作整理成可沿用的操作流程。",
+      "proof": "已有同事在前端日常工作中使用批次更新流程，另有瀏覽器操作與差異比對的實作回饋。",
+      "stack": [
+        "AI 輔助開發",
+        "Chrome DevTools",
+        "Playwright",
+        "技術培訓"
+      ],
+      "steps": [
+        "選定真實問題",
+        "示範修改",
+        "逐項驗證"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "bundle",
+    "title": "Google AI 合作頁",
+    "content": "協調設計審核、素材交付和無障礙檢測的時程，提前 6 天交件並通過檢測。",
+    "tech": "跨部門協作／無障礙",
+    "state": "統籌交付",
+    "cat": "產品網站與商務交付",
+    "num": 34,
+    "links": [],
+    "detail": {
+      "problem": "合作頁同時要等設計確認、品牌審核和無障礙測試。若到交件前才安排送測，就很難留出修正時間。",
+      "approach": "我把素材到位、設計審核和送測排進同一份時程，預先協調檢測人力。頁面上原本只靠顏色辨識的部分，我加入底線或邊框，再附上更新頁面與差異檔供複查。",
+      "proof": "頁面與差異檔提前 6 個日曆天交付，並通過無障礙檢測。",
+      "stack": [
+        "專案排程",
+        "CSS",
+        "無障礙檢測",
+        "版本比對"
+      ],
+      "steps": [
+        "協調交期",
+        "交付設計審核",
+        "無障礙複查"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "review",
+    "title": "開源專案安全審閱",
+    "content": "固定受檢版本，彙整套件公告、受影響範圍與修正優先序，保留後續複查依據。",
+    "tech": "依賴分析／Code Review",
+    "state": "審閱",
+    "cat": "品質工程與資料檢查",
+    "num": 14,
+    "links": [],
+    "detail": {
+      "problem": "評估第三方開源套件時，團隊需要知道哪些依賴會進入發布版本，哪些只用於開發與範例。",
+      "approach": "我固定受檢版本，從鎖檔取出套件與精確版本，依各工作區的依賴關係分類。再交叉比對兩個公告來源，將檢查結果、優先順序與尚需實機確認的項目分開記錄。",
+      "proof": "完成 2,103 組套件與版本的比對，另在隔離環境重跑既有 15 個網址回跳測試，全部通過。",
+      "stack": [
+        "Yarn",
+        "npm",
+        "OSV",
+        "TypeScript",
+        "Node.js Test Runner"
+      ],
+      "steps": [
+        "固定審閱版本",
+        "比對套件公告",
+        "排定處理順序"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "migrate",
+    "title": "跨環境內容移轉",
+    "content": "在 Adobe 指導下，將兩款擴充座與一款充電器共 3 頁移入正式環境，隔日取得確認。",
+    "tech": "AEM／發布管理",
+    "state": "交付",
+    "cat": "前端架構與內容平台",
+    "num": 2,
+    "links": [],
+    "detail": {
+      "problem": "產品頁完成編輯後，要把指定內容移到正式環境，又要避免把其他頁面一起帶過去。",
+      "approach": "我先核對要移轉的頁面和套件篩選範圍，整理備份、放行與回復條件。在 Adobe 團隊指導下，我完成套件製作、上傳與安裝，交由需求端核對頁面。",
+      "proof": "兩款擴充座與一款充電器共 3 頁完成正式環境移轉，隔日取得確認。",
+      "stack": [
+        "Adobe Experience Manager",
+        "內容套件管理",
+        "發布驗收"
+      ],
+      "steps": [
+        "整理頁面",
+        "移轉內容",
+        "發布後複核"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "hermes",
+    "title": "本機 AI 任務看板",
+    "content": "定義任務狀態及服務之間交換的資料，先以模擬 API 檢查工作佇列與操作方式。",
+    "tech": "API／介面設計",
+    "state": "原型",
+    "cat": "桌面應用與裝置整合",
+    "num": 57,
+    "links": [],
+    "detail": {
+      "problem": "運算主機位在內網，使用者想從遠端安排工作、追蹤進度並取回產物。",
+      "approach": "我先用 OpenAPI 定義任務資料與操作，再以型別化模擬回應串起看板。連接程式由內網主機主動發出 HTTPS 請求，任務狀態與圖片檔案分開管理。",
+      "proof": "原型包含可操作的模擬看板、資料契約和連接程式，前端與正式任務服務尚待串接。",
+      "stack": [
+        "OpenAPI",
+        "MongoDB",
+        "HTTPS",
+        "pnpm"
+      ],
+      "steps": [
+        "定義任務狀態",
+        "模擬服務回應",
+        "檢查佇列操作"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "vibe",
+    "title": "Team Vibe Board",
+    "content": "串接瀏覽器擴充功能和團隊看板，探索怎麼把工作量與成員感受放在一起討論。",
+    "tech": "Next.js／Supabase",
+    "state": "原型",
+    "cat": "團隊管理與工程協作",
+    "num": 23,
+    "links": [],
+    "detail": {
+      "problem": "團隊想一起討論工作量與成員感受，填寫入口要夠方便，也要讓不同團隊各自管理資料。",
+      "approach": "我用 Chrome 擴充套件做成員端，以 Next.js 製作管理看板，兩端共用 TypeScript 型別。資料依工作區套用存取規則，彈窗開啟時接收即時更新，關閉後改由背景定時檢查。",
+      "proof": "原型整合工作區加入流程、管理者公告和瀏覽器通知，背景每 3 分鐘檢查一次新訊息。",
+      "stack": [
+        "Plasmo",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Supabase"
+      ],
+      "steps": [
+        "擴充功能填報",
+        "整理工作量",
+        "檢視團隊狀態"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "pid",
+    "title": "產品資料核對腳本",
+    "content": "從試算表逐筆查核產品頁網址，透過瀏覽器取得產品識別碼，供後續資料比對。",
+    "tech": "Playwright／CSV",
+    "state": "工具",
+    "cat": "品質工程與資料檢查",
+    "num": 16,
+    "links": [],
+    "detail": {
+      "problem": "試算表裡的產品網址分屬不同版型，頁面載入後，識別碼出現的位置和時間也不同。",
+      "approach": "我用 Playwright 逐頁開啟網址，等候頁面資料或可辨識的元素出現。優先讀取前端應用的產品資料，缺值時再從頁面元素的類別名稱取出有效編號。",
+      "proof": "腳本逐筆輸出 JSON，能分辨開頁失敗、頁面沒有編號和成功取得編號三種結果。",
+      "stack": [
+        "Node.js",
+        "Playwright",
+        "Chromium",
+        "JSON"
+      ],
+      "steps": [
+        "讀取產品網址",
+        "瀏覽器查核",
+        "比對識別碼"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "zen",
+    "title": "Zenbook 動態效果檢視",
+    "content": "追查重複測量造成的整頁樣式重算。在同頁替換腳本的對照測試中，捲動從 31 提升到 53 fps。",
+    "tech": "Chrome DevTools／GSAP",
+    "state": "技術分析",
+    "cat": "產品網站與商務交付",
+    "num": 37,
+    "links": [],
+    "detail": {
+      "problem": "產品頁在本機捲動流暢，放到完整網站後卻出現長時間停頓，連已取得資料的區塊也延遲顯示。",
+      "approach": "我對照效能紀錄和實際使用的元件，定位到反覆插入測量節點會觸發整頁樣式重算。接著讓多個區塊共用一份動畫引擎，快取導覽位置，並讓瀏覽器原生動畫負責元素進場。",
+      "proof": "同頁替換腳本的對照測試中，捲動從 31 提升至 53 fps，另比對 43 個捲動位置的動畫狀態。",
+      "stack": [
+        "Chrome DevTools",
+        "Anime.js",
+        "GSAP",
+        "Web Animations API"
+      ],
+      "steps": [
+        "檢查載入順序",
+        "比對動畫狀態",
+        "核對文字顯示"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "chrome",
+    "title": "Googlebook 與 Chromebook",
+    "content": "檢查賣點卡片、輪播與動態焦點設定，釐清鍵盤使用者切換內容時的停留位置。",
+    "tech": "DOM／Accessibility",
+    "state": "技術分析",
+    "cat": "產品網站與商務交付",
+    "num": 38,
+    "links": [],
+    "detail": {
+      "problem": "鍵盤使用者瀏覽輪播時，焦點會先停在沒有內容的圖片區，讀到文字前可能又遇到自動換頁。",
+      "approach": "我移除多餘的停靠點，讓當前卡片的文字可以取得焦點，並在焦點進入時暫停輪播。切換卡片或跨越版面斷點時，重新同步可用焦點，保留清楚的焦點外框。",
+      "proof": "程式通過語法與 ESLint 檢查，螢幕報讀軟體的實際朗讀順序仍待驗證。",
+      "stack": [
+        "JavaScript",
+        "Swiper",
+        "DOM focusin",
+        "CSS"
+      ],
+      "steps": [
+        "鍵盤切換卡片",
+        "追蹤焦點",
+        "確認輪播位置"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "viewer",
+    "title": "互動式產品環拍檢視器",
+    "content": "將游標感應區擴大到整頁，調整位移和角度的對應，讓使用者從畫面一端滑到另一端就能看完一圈。",
+    "tech": "Pointer Events／影格動畫",
+    "state": "互動實作",
+    "cat": "影像、設計與內容工具",
+    "num": 51,
+    "links": [],
+    "detail": {
+      "problem": "滑鼠從畫面左側移到右側時，產品應該剛好轉完一圈。若直接比較起點與終點的角度，兩者重疊會被誤判成沒有移動。",
+      "approach": "我保留累計位移，到繪製時才把它換算成循環影格，並以 Canvas 顯示相對應的圖片。另用瀏覽器測試逐一比對四分之一圈的畫面，檢查快速反向移動後是否走完一整圈。",
+      "proof": "以 144 張影格呈現 360 度旋轉，測試腳本另涵蓋游標離開、控制模式切換及觸控裝置顯示。",
+      "stack": [
+        "Pointer Events",
+        "Canvas API",
+        "WebP",
+        "Playwright"
+      ],
+      "steps": [
+        "累計位移",
+        "換算影格",
+        "切換視角"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "scope",
+    "title": "Wander Scope 周邊探索",
+    "content": "用行動版地圖整合周邊地點與營業條件篩選，讓使用者從地點清單切換到地圖查看。",
+    "tech": "OpenStreetMap／Web",
+    "state": "實作",
+    "cat": "生活服務與互動產品",
+    "num": 63,
+    "links": [],
+    "detail": {
+      "problem": "在陌生街區找咖啡或洗手間，搜尋用詞不一定符合地圖標籤，還要考慮距離和營業時間。",
+      "approach": "我把中英文關鍵字轉成多組 OpenStreetMap 標籤，透過 Overpass 查詢周邊地點。再以球面距離排序，讓使用者從清單選取地點並在地圖查看位置。",
+      "proof": "周邊探索會排除明確標示休息的地點，缺少營業資訊時仍保留在清單中。",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "OpenStreetMap",
+        "Overpass API",
+        "Leaflet"
+      ],
+      "steps": [
+        "選擇地區",
+        "篩選地點",
+        "查看地圖"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "trello",
+    "title": "Trello 旅行表",
+    "content": "把卡片資料轉成逐日行程表，整合地圖定位與導覽，避免另做一份難以同步的試算表。",
+    "tech": "JSON／地圖",
+    "state": "實作",
+    "cat": "生活服務與互動產品",
+    "num": 64,
+    "links": [],
+    "detail": {
+      "problem": "旅行看板同時有每日行程和備用景點，直接依卡片上的時間排序會打亂已安排的動線。",
+      "approach": "我解析匯出的 JSON，過濾封存項目，依清單名稱辨識日期，保留當天卡片原有的排列順序。無日期清單另外歸檔，讓票券、餐廳和備案仍可查找。",
+      "proof": "已建立解析和匯出測試，遇到整份看板都無法辨識日期時，介面會保留補充資料並顯示提示。",
+      "stack": [
+        "JavaScript",
+        "Trello JSON",
+        "Node.js"
+      ],
+      "steps": [
+        "讀取看板",
+        "整理每日順序",
+        "建立地圖導覽"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "book",
+    "title": "ExpertBook 多語系維護",
+    "content": "針對行動版標示線調整共用樣式，讓既有各語系頁面能同步套用，省去逐頁更新 HTML 的步驟。",
+    "tech": "CSS／多語系",
+    "state": "維護",
+    "cat": "產品網站與商務交付",
+    "num": 39,
+    "links": [],
+    "detail": {
+      "problem": "手機版產品圖上的標示線需要調整，同一份版型已有多個語言版本，逐頁修改會增加翻譯內容與版型不同步的風險。",
+      "approach": "我檢查既有頁面結構與發布狀態，將手機版的標示線修正集中在共用樣式。各語系沿用原有的文字與 HTML，後續維護只需處理同一處樣式。",
+      "proof": "完成手機版修正，既有各語系頁面可同步套用。",
+      "stack": [
+        "CSS",
+        "響應式網頁",
+        "多語系維護"
+      ],
+      "steps": [
+        "定位標示線",
+        "調整共用樣式",
+        "跨語系套用"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "hand",
+    "title": "響應式元件設計交接",
+    "content": "把允許的父層、必填子元件、編輯欄位和前端狀態整理在同份設計交接稿中，對應各尺寸的檢查方式。",
+    "tech": "Figma／AEM",
+    "state": "設計交接",
+    "cat": "影像、設計與內容工具",
+    "num": 49,
+    "links": [],
+    "detail": {
+      "problem": "音訊按鈕在不同版面下的位置和狀態會變，內容編輯者也需要知道元件能放在哪裡、有哪些欄位要填。",
+      "approach": "我在 Figma 交接稿中整理可放置的父層、必要子元件與編輯欄位。再把前端狀態對應到各尺寸的版面範例，讓設計與開發能依同一份規格逐項核對。",
+      "proof": "交付可編輯的 Figma 元件提案，收錄元件結構、欄位說明與響應式畫面對照。",
+      "stack": [
+        "Figma",
+        "AEM",
+        "響應式設計"
+      ],
+      "steps": [
+        "規劃元件結構",
+        "標註編輯欄位",
+        "對照各尺寸"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "pro",
+    "title": "ProArt 系列與活動頁",
+    "content": "直接投入三頁當日急件，多輪更新後拿到需求端確認。另處理產品輪播與活動頁控制項。",
+    "tech": "JavaScript／Swiper",
+    "state": "交付與維護",
+    "cat": "產品網站與商務交付",
+    "num": 35,
+    "links": [],
+    "detail": {
+      "problem": "三個產品頁在下午同時收到更新需求，交期就在當天，需求端還要有時間核對不同版本。",
+      "approach": "我直接加入頁面修改，依當天可用人力和素材排定處理順序。每輪更新後都交給需求端複查，依回饋修正並追蹤到確認完成。",
+      "proof": "當天完成三頁多輪修改與交付，取得需求端確認。",
+      "stack": [
+        "產品頁維護",
+        "版本管理",
+        "交付協調"
+      ],
+      "steps": [
+        "盤點急件",
+        "分配修改",
+        "逐頁確認"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "copilot",
+    "title": "Copilot 額度看板",
+    "content": "把進階請求的用量整理成視覺化摘要，讓管理者能檢查不同成員的額度使用情形。",
+    "tech": "GitHub／資料視覺化",
+    "state": "工具",
+    "cat": "AI 工作流與開發工具",
+    "num": 30,
+    "links": [],
+    "detail": {
+      "problem": "管理者看到組織的整體用量上升時，需要進一步了解哪些預算快用完、哪些模型消耗最多額度。",
+      "approach": "我從 GitHub Billing API 分別讀取進階請求與個人預算，在瀏覽器依成員、模型彙總。看板列出當月已用與估計剩餘額度，並標示高使用率。",
+      "proof": "工具可輸出為受控環境使用的靜態看板，統計範圍限於請求額度與預算。",
+      "stack": [
+        "GitHub Billing API",
+        "TypeScript",
+        "Next.js"
+      ],
+      "steps": [
+        "彙整使用資料",
+        "區分成員",
+        "查看額度"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "survey",
+    "title": "AI 使用調查與管理端",
+    "content": "針對前端、設計與跨部門使用者規劃不同問卷，將使用階段和遇到的困難分開，支援後續培訓判斷。",
+    "tech": "TypeScript／MongoDB",
+    "state": "實作",
+    "cat": "團隊管理與工程協作",
+    "num": 21,
+    "links": [],
+    "detail": {
+      "problem": "問卷若只問使用 AI 的頻率，很難分辨使用者是在查資料，還是已經把工具用到開發和驗證流程。",
+      "approach": "我依不同職務設計分流問卷，在前端管理端把日常使用強度與工作流程深度分成兩軸。管理者可從分群往下查看實際工作階段、驗證方法與碰到的困難。",
+      "proof": "管理端可依角色和分群篩選、匯出當前檢視，資料庫無法連線時另有去識別化示範資料。",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "MongoDB"
+      ],
+      "steps": [
+        "區分角色",
+        "蒐集使用情境",
+        "整理培訓需求"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "trip",
+    "title": "家庭行程網頁產生器",
+    "content": "從旅遊看板生成適合手機閱讀的日程頁，整理移動路線、景點順序及同行者需要的資訊。",
+    "tech": "Trello／靜態網站",
+    "state": "工具",
+    "cat": "生活服務與互動產品",
+    "num": 65,
+    "links": [],
+    "detail": {
+      "problem": "同行者在手機上需要快速找到下一班車和轉乘提醒，規劃者則希望能追溯每筆資料來自哪張卡片。",
+      "approach": "我把看板整理流程寫成可重用的操作指南，依卡片識別碼比對更新，分開處理遊玩日期與訂票期限。再用 Python 產生可展開的每日行程卡，保留查核來源和既有勾選識別碼。",
+      "proof": "已交付資料整理規則、版型與產頁腳本，班次及營業日仍需依每趟行程查核。",
+      "stack": [
+        "Python",
+        "Trello",
+        "HTML",
+        "CSS"
+      ],
+      "steps": [
+        "整理行程卡片",
+        "產生行動網頁",
+        "查看路線"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "library",
+    "title": "本機學習影片庫",
+    "content": "掃描使用者選取的資料夾，依觀看狀態篩選影片，整合播放與紀錄匯出。此項依先前紀錄收錄，原檔待複核。",
+    "tech": "File System Access API／影音",
+    "state": "歷史紀錄",
+    "cat": "桌面應用與裝置整合",
+    "num": 60,
+    "links": [],
+    "detail": {
+      "problem": "課程錄影持續增加，靠手動維護片單很難知道還有哪些影片沒看。",
+      "approach": "我讓使用者先選擇課程資料夾，再由瀏覽器掃描影片建立清單。播放入口與觀看狀態放在一起，可篩出未看片段並匯出紀錄。",
+      "proof": "功能依既有開發紀錄整理，原始檔與播放相容性尚待複核。",
+      "stack": [
+        "瀏覽器檔案操作",
+        "影音播放",
+        "觀看紀錄匯出"
+      ],
+      "steps": [
+        "選擇資料夾",
+        "掃描影片",
+        "匯出觀看紀錄"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "robot",
+    "title": "機械手臂鏡位研究",
+    "content": "把參考影片與渲染結果逐幀對照，修正全景鏡位和手臂位置，保留視角比對圖及可編輯場景。",
+    "tech": "Blender／相機校正",
+    "state": "重建研究",
+    "cat": "互動教學、動態與 3D",
+    "num": 74,
+    "links": [],
+    "detail": {
+      "problem": "從單一視角重建機械手臂，鏡頭透視和零件尺寸都會改變輪廓，需要分開檢查兩種誤差。",
+      "approach": "我把平台、臂段和夾爪拆為可編輯模型，為攝影機和關節設定關鍵影格。另建原片紋理投影場景檢查原鏡位的對齊，切換角度時則用獨立材質和燈光檢視幾何。",
+      "proof": "原鏡位投影版 145 幀逐幀比對一致，獨立 3D 渲染版仍保有光照、反射與輪廓差異。",
+      "stack": [
+        "Blender",
+        "Cycles",
+        "FFmpeg",
+        "SHA-256"
+      ],
+      "photo": "機械手臂與平台的多視角結構檢查。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "adoption",
+    "title": "AI 導入情況看板",
+    "content": "依角色、使用階段與卡關原因篩選團隊需求，供討論哪些人需要入門教學、哪些人需要專案支援。",
+    "tech": "React／TypeScript",
+    "state": "原型",
+    "cat": "團隊管理與工程協作",
+    "num": 25,
+    "links": [],
+    "detail": {
+      "problem": "規劃 AI 培訓時，即使成員的使用程度接近，遇到的問題也可能分別出在工具取得、操作方法或專案驗證。",
+      "approach": "我把角色和使用階段設成可交叉選取的條件，讓關鍵字同時搜尋工具與使用困難。選取成員後，詳細頁會將使用過的工具、實際工作、卡關原因和建議協助方式排在一起。",
+      "proof": "React 原型可在同一介面篩選名單和查看個別需求，窄螢幕選取後會移到詳細內容。",
+      "stack": [
+        "React",
+        "TypeScript",
+        "CSS",
+        "Vite"
+      ],
+      "steps": [
+        "彙整調查",
+        "依角色篩選",
+        "辨識支援需求"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "org",
+    "title": "OrgWeave 組織總覽",
+    "content": "將團隊與角色關係整理成可瀏覽的組織圖，用來討論職責分工與組織配置。",
+    "tech": "資料視覺化",
+    "state": "原型",
+    "cat": "團隊管理與工程協作",
+    "num": 22,
+    "links": [],
+    "detail": {
+      "problem": "調整組織分工時，拖動一位主管也會牽動整個小組，操作過程還得避免產生循環的上下層關係。",
+      "approach": "我把組織關係整理成樹狀圖與可搜尋的清單。拖曳時連同下屬節點一起移動，放下前沿主管關係逐級檢查，避免把成員移到自己或下屬底下。",
+      "proof": "原型支援暫放未分派人員、查看異動與復原操作，可在同一畫面試排不同配置。",
+      "stack": [
+        "JavaScript",
+        "SVG",
+        "Pointer Events",
+        "樹狀資料結構"
+      ],
+      "steps": [
+        "整理團隊層級",
+        "建立組織圖",
+        "檢視角色分工"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "cache",
+    "title": "快取與預覽操作指南",
+    "content": "整理開發、測試與內容預覽的差異，示範如何用回應與資源版本判斷畫面為何沒有更新。",
+    "tech": "HTTP／教學設計",
+    "state": "教材",
+    "cat": "前端架構與內容平台",
+    "num": 8,
+    "links": [],
+    "detail": {
+      "problem": "同一筆修改有時在開發環境看得到，測試頁仍留著舊畫面。團隊需要先判斷差異來自程式、內容發布還是快取。",
+      "approach": "我把常見問題拆成互動式選項，依環境與資源類型引導讀者檢查版本和回應。再用官方說明逐項核對既有教材，標明每一種更新操作能影響的範圍。",
+      "proof": "指南列出 4 項容易誤用的操作說明與核對依據，整理時只做唯讀檢查。",
+      "stack": [
+        "HTTP",
+        "CDN",
+        "Adobe Admin API",
+        "JavaScript"
+      ],
+      "steps": [
+        "比對預覽畫面",
+        "檢查回應",
+        "核對資源版本"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "word",
+    "title": "英語學習浮窗",
+    "content": "用原生視窗包裝字詞查詢與學習介面，讓使用者留在手邊工作畫面查看單字。",
+    "tech": "AppKit／WebKit",
+    "state": "實作",
+    "cat": "桌面應用與裝置整合",
+    "num": 55,
+    "links": [],
+    "detail": {
+      "problem": "工作空檔看單字，常會遇到例句還沒讀完，卡片就自動跳到下一張。",
+      "approach": "我以 AppKit 管理置頂浮窗與跨螢幕位置，讓 WebKit 顯示卡片。游標停留、查詞或操作設定時暫停倒數，每套字集各自記住進度與待複習項目。",
+      "proof": "已打包本機應用並整合三套字集，預設輪播資料完整的卡片，尚缺例句或用法的詞另列。",
+      "stack": [
+        "Swift",
+        "AppKit",
+        "WebKit"
+      ],
+      "steps": [
+        "查詢字詞",
+        "顯示原生浮窗",
+        "返回工作畫面"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "ux",
+    "title": "設計團隊 AI 工作指南",
+    "content": "依設計同事提出的困難整理兩份操作指南，將設計稿轉 Vue 的步驟拆成可用小型專案試行的流程。",
+    "tech": "Vue／教育訓練",
+    "state": "交付",
+    "cat": "影像、設計與內容工具",
+    "num": 48,
+    "links": [],
+    "detail": {
+      "problem": "設計規範、程式與工作進度散落在不同工具，接手的人要逐一找出最新版與尚待確認的細節。",
+      "approach": "我以產品頁主視覺改版為例，示範如何讓一筆工作串起設計稿、規格、程式與驗收紀錄。再把 Vue 畫面拆成來源清單、規格編輯、設計變數比對和驗收清單，說明各自的資料來源。",
+      "proof": "交付兩份操作指南，其中 Vue 篇提供元件拆分範例與小型試行專案的驗收條件。",
+      "stack": [
+        "Vue",
+        "Figma",
+        "Git",
+        "Jira",
+        "Notion"
+      ],
+      "photo": "設計交接與前端開發的流程指南。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "white",
+    "title": "庭院白模短片",
+    "content": "以 Blender 建置可編輯場景，安排鏡頭、光線與螢火蟲動態，輸出 15 秒白模短片與分鏡。",
+    "tech": "Blender／分鏡",
+    "state": "研究作品",
+    "cat": "互動教學、動態與 3D",
+    "num": 73,
+    "links": [],
+    "detail": {
+      "problem": "一段 15 秒的無聲動畫，如何把視線從整座庭院引到書頁上一隻發光的小蟲？",
+      "approach": "我以程序化建模搭出庭院與樓閣，從遠景推進窗邊，再切到人物反應和書頁特寫。大部分場景維持白模，只讓移動的光點與逐段出現的焦痕帶出故事。",
+      "proof": "交付可編輯的 Blender 場景及 1080p 短片，24 fps 的 360 幀皆通過完整解碼。",
+      "stack": [
+        "Blender",
+        "3D 動畫",
+        "H.264"
+      ],
+      "photo": "Blender 白模短片的分鏡畫面。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "win",
+    "title": "Windows 合作頁動態設計",
+    "content": "以文字光澤和進場動畫呈現主視覺，調整跨區塊的動態節奏與文案可讀性。",
+    "tech": "CSS／JavaScript",
+    "state": "實作",
+    "cat": "產品網站與商務交付",
+    "num": 41,
+    "links": [],
+    "detail": {
+      "problem": "主標需要呈現金屬反光，但共用元件內層原本已有漸層，會蓋住移動的光帶。下方各區的產品輪播也有箭頭對不齊的問題。",
+      "approach": "我讓內外層文字同步移動銀色光帶，保留字面的明暗層次，並處理減少動態效果的偏好。產品輪播則依圖片實際高度計算箭頭中心，讓不同長度的文案都能沿用同一套定位方式。",
+      "proof": "完成主標掃光效果，並在桌機、平板與手機尺寸確認輪播對齊及切換。",
+      "stack": [
+        "CSS 動畫",
+        "JavaScript",
+        "響應式網頁"
+      ],
+      "steps": [
+        "規劃進場節奏",
+        "設計光澤動畫",
+        "確認文字可讀"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "sanin",
+    "title": "山陰旅行規劃站",
+    "content": "將每日行程、交通與票券整理成分頁，另以腳本檢查日期與內容是否一致。",
+    "tech": "Python／HTML",
+    "state": "實作",
+    "cat": "生活服務與互動產品",
+    "num": 66,
+    "links": [],
+    "detail": {
+      "problem": "跨城市行程有多段火車與公車轉乘，修改一段時間後，容易漏掉另一頁的接駁資訊。",
+      "approach": "我把每日路線、搭車時間和票券資訊分頁呈現，手機可直接切到當天的交通安排。另寫 Python 腳本讀取行程頁與保存的時刻表，按車次、站名和到離站欄位逐筆比對。",
+      "proof": "交付靜態行程站與檢查腳本，查核依據為保存的班表版本。",
+      "stack": [
+        "Python",
+        "HTMLParser",
+        "HTML",
+        "JavaScript"
+      ],
+      "steps": [
+        "編排日程",
+        "整合交通資訊",
+        "核對日期"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "avatar",
+    "title": "水豚 3D 角色原型",
+    "content": "製作角色模型、骨架與 GLB 預覽，檢查姿勢和造型。成果為模型原型，尚未通過商城驗證。",
+    "tech": "GLB／角色建模",
+    "state": "原型",
+    "cat": "互動教學、動態與 3D",
+    "num": 76,
+    "links": [],
+    "detail": {
+      "problem": "角色從概念圖變成可動模型後，肩膀和手臂在彎曲時能否保留原本的輪廓，是最需要檢查的地方。",
+      "approach": "我在 Blender 分開建立頭部、四肢和軀幹，以關節階層試做轉頭、彎手與跨步。匯出後重新載入 GLB，檢查網格連接和內嵌色彩貼圖。",
+      "proof": "交付 9,300 個三角面的模型和可動預覽，大幅彎手時仍有肩部折痕，尚待平台驗證。",
+      "stack": [
+        "Blender",
+        "GLB",
+        "R15 骨架"
+      ],
+      "photo": "水豚角色模型預覽。"
+    },
+    "portrait": true,
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "think",
+    "title": "多角色決策工作流",
+    "content": "讓不同角色提出方案與反例，要求每項結論列出失敗條件及可驗證的下一步，供技術決策討論。",
+    "tech": "多代理協作",
+    "state": "方法設計",
+    "cat": "AI 工作流與開發工具",
+    "num": 32,
+    "links": [],
+    "detail": {
+      "problem": "技術方案討論容易出現許多相似建議，卻沒有人說清楚哪個前提一旦不成立，就需要重新選擇。",
+      "approach": "我依決策成本和可逆性安排討論深度，讓每個角色各自負責一個待解問題。主持流程要求區分已查證事實與推論，並列出能推翻建議的反例。",
+      "proof": "交付可反覆使用的議題討論規範，包含角色選擇、證據要求與下一步驗證方式。",
+      "stack": [
+        "Markdown",
+        "多角色提示設計",
+        "決策分析"
+      ],
+      "steps": [
+        "提出方案",
+        "找出反例",
+        "定義驗證方式"
+      ]
+    },
+    "featured": false,
+    "github": false
+  },
+  {
+    "key": "story",
+    "title": "兒童著色故事書設定",
+    "content": "把角色服裝和道具拆成可重複使用的參考圖，維持不同頁面的造型一致性。已完成設定稿。",
+    "tech": "視覺敘事／插畫",
+    "state": "前期設計",
+    "cat": "互動教學、動態與 3D",
+    "num": 77,
+    "links": [],
+    "detail": {
+      "problem": "同一件道具在不同章節反覆出現，換個視角後最容易畫錯形狀，角色換裝也可能和前後頁接不上。",
+      "approach": "我依故事稿把 20 頁拆成 10 章，為共用服裝和各章道具建立正面、側面與背面參照。重複出現的物品沿用先前設定，並以圖片總覽方便逐章比對。",
+      "proof": "前期設計交付一張共用服裝設定與十張章節道具設定，範圍限於繪製場景前的參考資料。",
+      "stack": [
+        "插畫設定",
+        "三視圖",
+        "HTML"
+      ],
+      "photo": "著色故事書道具設定稿。"
+    },
+    "portrait": false,
+    "featured": false,
+    "github": false
+  }
+]

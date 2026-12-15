@@ -4,10 +4,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "check": "node check-site.mjs",
     "serve": "vite preview",
     "dev:reload": "webpack-dev-server"
   },
   "dependencies": {
+    "three": "0.179.1",
     "vue": "^3.2.16"
   },
   "devDependencies": {
