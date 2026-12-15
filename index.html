@@ -1,21 +1,727 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-Hant">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="./favicon.ico" />
-    <title>Rain Lin is here.</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Learn more about Rain Lin on this personal page." />
-    <meta property="og:title" content="About Rain Lin" />
-    <meta property="og:description" content="Learn more about Rain Lin on this personal page." />
-    <meta property="og:image" content="http://rainlin.twpro.org/images/smo/og.jpg" />
-    <meta property="og:url" content="http://rainlin.twpro.org/" />
-    <meta name="twitter:card" content="http://rainlin.twpro.org/images/smo/twitter.jpg" />
-    <script type="module" crossorigin src="./assets/index.bf7c754b.js"></script>
-    <link rel="stylesheet" href="./assets/index.1912427e.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="./portfolio/rain.svg" />
+    <meta name="theme-color" content="#f6f6f2" />
+    <title>林靜賢 Rain Lin｜前端技術主管 · Frontend Tech Lead</title>
+    <meta
+      name="description"
+      content="林靜賢 Rain Lin，現任華碩前端開發課長。帶領 5–8 人開發手機與筆電產品網站，負責共用模組、捲動效能與自動化驗收。"
+    />
+
+    <script>
+      window.motionPref = matchMedia('(prefers-reduced-motion: reduce)');
+      window.still = motionPref.matches;
+      document.documentElement.classList.toggle('still', window.still);
+    </script>
+    <link rel="canonical" href="https://rainlin.taiwanno1.cc/" />
+    <meta property="og:url" content="https://rainlin.taiwanno1.cc/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="林靜賢 Rain Lin｜前端技術主管" />
+    <meta
+      property="og:description"
+      content="華碩產品頁、AEM 共用模組與自動驗收。從帶隊決策到親手實作，查看案例、作品與原始碼。"
+    />
+    <meta property="og:image" content="https://rainlin.taiwanno1.cc/portfolio/rain-lin.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="林靜賢 Rain Lin 的前端作品集" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://rainlin.taiwanno1.cc/portfolio/rain-lin.jpg" />
+    <script type="module" crossorigin src="./assets/index.cf220200.js"></script>
+    <link rel="stylesheet" href="./assets/index.1a6b33e4.css">
   </head>
-  <body>
-    <div id="app"></div>
-    
+  <body id="top">
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12H21M13 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.8" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 40 40">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5.3"
+            d="M20 0V40M0 20H40M10 2.68l20 34.64M2.68 10l34.64 20M2.68 30l34.64-20M10 37.32l20-34.64"
+          />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path
+            d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#cases">跳至精選案例</a>
+    <div class="bar"></div>
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="Rain Lin 首頁"
+        ><svg viewBox="0 0 52 42" aria-hidden="true">
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M12 2h18c12 0 16 16 4 22l10 16H31L20 19h7c6 0 7-8 1-8h-8l-9 29H0zM36 2H47L39 27l-6-8z"
+          />
+          <circle cx="47" cy="35" r="5" fill="#2548e8" /></svg
+        >林靜賢</a
+      >
+      <nav id="nav" aria-label="主要導覽">
+        <a href="#cases">帶隊案例</a><a href="#portfolio">產品網站</a><a href="#online">個人作品</a
+        ><a href="#catalog">專案索引</a><a href="#lab">互動實驗</a><a href="#about">經歷</a
+        ><a class="navcontact" href="#contact"
+          >聯絡我 <svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </nav>
+      <div class="tools">
+        <button id="motion" aria-label="暫停動態" title="暫停動態">
+          <i></i><i></i><i></i><i></i><i></i>
+        </button>
+        <a class="pdf" download="Rain-Lin-Resume.pdf" href="./portfolio/Rain-Lin-Resume.pdf"
+          >履歷 PDF <svg aria-hidden="true"><use href="#down" /></svg
+        ></a>
+        <button id="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero" aria-labelledby="name">
+        <div class="intro">
+          <div class="tagline mono"><span></span> FRONTEND TECH LEAD <i></i> 16+ 年軟體開發</div>
+          <h1 id="name" aria-label="Rain Lin">
+            <span aria-hidden="true"
+              ><i style="--i: 0">R</i><i style="--i: 1">a</i><i style="--i: 2">i</i
+              ><i style="--i: 3">n</i><i style="--i: 4">L</i><i style="--i: 5">i</i
+              ><i style="--i: 6">n</i><b>.</b></span
+            >
+          </h1>
+          <h2>華碩前端開發課長</h2>
+          <p>
+            我帶領 <strong>5–8 人</strong>開發 Zenbook、Vivobook 與
+            <span class="device">ROG Phone</span>
+            產品網站。我負責人力調度與交付，也親自寫共用元件、解決捲動卡頓，並開發自動驗收工具。
+          </p>
+          <div class="impact" role="group" aria-label="工作成果，點選查看案例">
+            <button data-case="0" aria-haspopup="dialog">
+              <b>20<span>+</span></b
+              ><span>團隊共用模組</span>
+            </button>
+            <button data-case="1" aria-haspopup="dialog">
+              <b>20.4<span>%</span></b
+              ><span>單頁驗收省時</span>
+            </button>
+            <button data-case="2" aria-haspopup="dialog">
+              <b>6<span> 天</span></b
+              ><span>合作頁提前交件</span>
+            </button>
+          </div>
+          <div class="actions">
+            <a class="primary" href="#cases"
+              >看帶隊案例 <svg class="diag" aria-hidden="true"><use href="#arrow" /></svg></a
+            ><a class="textlink" href="#online">看作品 <sup>4</sup></a
+            ><a class="textlink reach" href="#contact"
+              >聯絡我 <svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="exhibit">
+          <div class="stage">
+            <div class="orbit" aria-hidden="true"></div>
+            <div class="sphere" aria-hidden="true"></div>
+            <img class="poster" alt="" src="./portfolio/form0.webp" /><canvas
+              id="sculpt"
+              aria-hidden="true"
+            ></canvas>
+            <div class="stamp mono" aria-hidden="true">
+              <span id="fig">FIG. 01</span> <span>3D</span>
+            </div>
+            <span class="hint">拖曳旋轉　/　點擊變形</span>
+          </div>
+          <div class="deck">
+            <button id="prev" class="round" aria-label="上一個造型">
+              <svg class="prev" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <button class="caption" aria-live="polite" id="caption">
+              <small>01 / 03</small><span>模組架構</span
+              ><svg class="up" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <button id="next" class="round" aria-label="下一個造型">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="ticker" aria-hidden="true">
+        <div class="belt">
+          <span
+            ><svg aria-hidden="true"><use href="#spark" /></svg>Frontend Architecture<svg
+              aria-hidden="true"
+            >
+              <use href="#spark" /></svg
+            >Web Performance<svg aria-hidden="true"><use href="#spark" /></svg>Engineering Leadership<svg
+              aria-hidden="true"
+            >
+              <use href="#spark" /></svg
+            >Test Automation<svg aria-hidden="true"><use href="#spark" /></svg>Web Accessibility</span
+          ><span
+            ><svg aria-hidden="true"><use href="#spark" /></svg>Frontend Architecture<svg
+              aria-hidden="true"
+            >
+              <use href="#spark" /></svg
+            >Web Performance<svg aria-hidden="true"><use href="#spark" /></svg>Engineering Leadership<svg
+              aria-hidden="true"
+            >
+              <use href="#spark" /></svg
+            >Test Automation<svg aria-hidden="true"><use href="#spark" /></svg>Web Accessibility</span
+          >
+        </div>
+      </div>
+      <section id="cases" class="wrap section">
+        <div class="eyebrow mono"><i></i>01 &nbsp; / &nbsp; ENGINEERING LEADERSHIP</div>
+        <div class="heading">
+          <h2>帶隊案例</h2>
+          <p>從版型取捨、驗收實測，到跨部門交件。</p>
+        </div>
+        <div class="works">
+          <button class="case" data-case="0" aria-haspopup="dialog">
+            <span class="card" aria-hidden="true"
+              ><small>01 / 03</small
+              ><span class="art layers"
+                ><span class="plane" style="--l: 1"></span><span class="plane" style="--l: 0"></span
+                ><span class="plane" style="--l: -1"><b></b><b></b><b></b></span></span
+              ><span class="round"
+                ><svg class="up"><use href="#arrow" /></svg></span></span
+            ><span class="info">前端架構與團隊協作</span
+            ><span class="title">20 多個模組，哪些先做？</span
+            ><span class="brief"
+              >我先挑跨產品線都會用到的版型，帶團隊開發 AEM
+              模組。遇到特殊互動，再和同事把客製程式接進編輯流程。</span
+            ></button
+          ><button class="case" data-case="1" aria-haspopup="dialog">
+            <span class="card" aria-hidden="true"
+              ><small>02 / 03</small
+              ><span class="art chart"
+                ><b>−20.4%</b><span>36′10″</span><i></i><span>28′48″</span><i></i></span
+              ><span class="round"
+                ><svg class="up"><use href="#arrow" /></svg></span></span
+            ><span class="info">AI 輔助驗收與效能量測</span
+            ><span class="title">驗收快了，怎麼知道沒漏測？</span
+            ><span class="brief"
+              >我把能並行的檢測排在一起。單頁從 36 分 10 秒縮到 28 分 48 秒，三輪都重現基準的 140 組 GA4
+              事件與標籤。</span
+            ></button
+          ><button class="case" data-case="2" aria-haspopup="dialog">
+            <span class="card" aria-hidden="true"
+              ><small>03 / 03</small
+              ><span class="art plan"
+                ><i style="--l: -1"
+                  ><svg aria-hidden="true"><use href="#spark" /></svg><b></b><b></b><b></b></i
+                ><i style="--l: 0"
+                  ><svg aria-hidden="true"><use href="#spark" /></svg><b></b><b></b><b></b></i
+                ><i style="--l: 1"
+                  ><svg aria-hidden="true"><use href="#spark" /></svg><b></b><b></b><b></b></i></span
+              ><span class="round"
+                ><svg class="up"><use href="#arrow" /></svg></span></span
+            ><span class="info">跨部門協作與無障礙</span
+            ><span class="title">提前 6 天交付 Google AI 合作頁</span
+            ><span class="brief"
+              >我把設計、品牌審核和無障礙送測排進同一份時程，先預留複查時間。合作頁提前交件，也通過無障礙檢測。</span
+            >
+          </button>
+        </div>
+      </section>
+      <section id="portfolio" class="products" aria-labelledby="product-title">
+        <div class="wrap">
+          <div class="eyebrow mono"><i></i>02 &nbsp; / &nbsp; PRODUCT WEBSITES</div>
+          <div class="heading">
+            <h2 id="product-title">產品網站</h2>
+            <p>華碩團隊作品，以下是我參與的前端工作。</p>
+          </div>
+          <div class="lineup">
+            <div class="reel" aria-live="off">
+              <img
+                class="wall"
+                alt="筆電系列歷年產品網頁拼圖"
+                loading="lazy"
+                decoding="async"
+                width="2560"
+                height="6000"
+                src="./images/asus/notebook/history_bg.webp"
+              /><img
+                class="wall"
+                alt="ROG Phone系列歷年產品網頁拼圖"
+                loading="lazy"
+                decoding="async"
+                width="2560"
+                height="6000"
+                src="./images/asus/rogphone/history_bg.webp"
+                hidden
+              /><img
+                class="wall"
+                alt="ZenFone系列歷年產品網頁拼圖"
+                loading="lazy"
+                decoding="async"
+                width="2560"
+                height="6000"
+                src="./images/asus/zenfone/history_bg.webp"
+                hidden
+              />
+            </div>
+            <div class="products-copy">
+              <div class="producttabs" role="group" aria-label="切換產品系列">
+                <button aria-pressed="true" aria-controls="notebooks">筆電系列</button>
+                <button aria-pressed="false" aria-controls="rogphones">ROG Phone</button>
+                <button aria-pressed="false" aria-controls="zenphones">ZenFone</button>
+              </div>
+              <div class="productbody" aria-live="polite">
+                <article id="notebooks">
+                  <h3>Zenbook <span>與</span> Vivobook</h3>
+                  <p>
+                    有一頁 Zenbook
+                    在本機很順，嵌入完整網站後卻卡住。我追到動畫程式反覆插入測量節點，導致整頁重算樣式，於是讓不同區塊共用動畫引擎，並快取導覽位置。
+                  </p>
+                  <div class="fps">
+                    <b>31</b><svg aria-label="提升至"><use href="#arrow" /></svg><b>53</b> fps
+                  </div>
+                  <p class="fact">同頁替換腳本的捲動測試。另比對 43 個捲動位置，確認動畫狀態。</p>
+                  <div class="productactions">
+                    <button data-detail="zen" aria-haspopup="dialog">看效能分析 ↗</button
+                    ><button data-detail="scroll" aria-haspopup="dialog">Vivobook 影片裁切 ↗</button>
+                  </div>
+                </article>
+                <article id="rogphones" hidden>
+                  <h3>ROG Phone</h3>
+                  <p>
+                    一頁裡有多段影片，訪客卻可能在動畫播到一半就往回滑。我在 ROG Phone 6、7 的產品頁用
+                    ScrollTrigger 協調捲動特效與影片播放，並用 Lighthouse 檢查主要內容載入與版面位移。
+                  </p>
+                  <p class="fact">GSAP · ScrollTrigger · Lighthouse · GA</p>
+                  <div class="productactions">
+                    <a
+                      href="https://rog.asus.com/phones/rog-phone-7/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >ROG Phone 7 官網 ↗</a
+                    ><a
+                      href="https://rog.asus.com/phones/rog-phone-6-model/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >ROG Phone 6 官網 ↗</a
+                    >
+                  </div>
+                </article>
+                <article id="zenphones" hidden>
+                  <h3>ZenFone</h3>
+                  <p>
+                    從 ZenFone Zoom
+                    的響應式版面，到新一代產品的捲動互動，我持續參與手機網站開發。為了解決卡片轉場時出現空白的問題，我把捲動進度和卡片變形分開控制，讓正向和反向捲動都能對齊影片。
+                  </p>
+                  <p class="fact">GSAP · ScrollTrigger · Web Animations API</p>
+                  <div class="productactions">
+                    <button data-detail="phone" aria-haspopup="dialog">看互動實作 ↗</button
+                    ><a
+                      href="https://www.asus.com/mobile-handhelds/phones/zenfone/zenfone-12-ultra/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Zenfone 12 Ultra 官網 ↗</a
+                    >
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="archive" class="ink">
+        <div class="wrap section">
+          <div id="online" class="eyebrow mono"><i></i>03 &nbsp; / &nbsp; SELECTED PROJECTS</div>
+          <div class="heading showhead">
+            <h2>個人作品<sup>4</sup></h2>
+            <a class="all-demos" href="#links"
+              >瀏覽其他作品連結（15 項） <svg class="diag" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="gallery">
+            <article class="demo" data-key="flow" id="featured-flow">
+              <button
+                class="screen"
+                data-detail="flow"
+                aria-haspopup="dialog"
+                aria-label="查看Frameflow的畫面與專案詳情"
+              >
+                <img
+                  alt="Frameflow 示範工作區。任務和機器狀態為模擬資料，縮圖使用 Unsplash 示意照片。"
+                  loading="lazy"
+                  src="./portfolio/flow.webp"
+                />
+              </button>
+              <span class="demo-tech">React · Node.js · SQLite</span>
+              <h3 class="demo-title">Frameflow</h3>
+              <p class="demo-note">
+                多台 ComfyUI 共用佇列時，如何避免兩個任務搶同一張
+                GPU？在示範版調整任務順序，查看排程與執行狀態。
+              </p>
+              <div class="entryactions">
+                <button
+                  class="readmore"
+                  data-detail="flow"
+                  aria-haspopup="dialog"
+                  aria-label="查看Frameflow的專案詳情"
+                >
+                  專案詳情<svg aria-hidden="true"><use href="#arrow" /></svg></button
+                ><a
+                  class="launch"
+                  href="https://comfyui-create-videos.vercel.app/?demo=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Frameflow，操作模擬佇列，另開分頁"
+                  >操作模擬佇列<svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="demo" data-key="overlay" id="featured-overlay">
+              <button
+                class="screen"
+                data-detail="overlay"
+                aria-haspopup="dialog"
+                aria-label="查看OnePixelOkGoGo的畫面與專案詳情"
+              >
+                <img
+                  alt="OnePixelOkGoGo 本機介面測試，以作品網站示範間距量測。"
+                  loading="lazy"
+                  src="./portfolio/overlay.webp"
+                />
+              </button>
+              <span class="demo-tech">Chrome 擴充功能</span>
+              <h3 class="demo-title">OnePixelOkGoGo</h3>
+              <p class="demo-note">
+                把設計稿疊在實際網頁上。拖曳時同步計算捲動距離，長頁對版也能精準定位。
+              </p>
+              <div class="entryactions">
+                <button
+                  class="readmore"
+                  data-detail="overlay"
+                  aria-haspopup="dialog"
+                  aria-label="查看OnePixelOkGoGo的專案詳情"
+                >
+                  專案詳情<svg aria-hidden="true"><use href="#arrow" /></svg></button
+                ><a
+                  class="launch"
+                  href="https://chromewebstore.google.com/detail/onepixelokgogo/mgojihpngfjnhidaeoeedjbkcegddcdc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="OnePixelOkGoGo，Chrome 商店下載，另開分頁"
+                  >Chrome 商店下載<svg class="up" aria-hidden="true"><use href="#arrow" /></svg></a
+                ><a
+                  class="launch repo"
+                  href="https://github.com/smallma/one-pixel-ok-gogo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="OnePixelOkGoGo，GitHub 原始碼，另開分頁"
+                  >GitHub 原始碼<svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="demo" data-key="desktop" id="featured-desktop">
+              <button
+                class="screen"
+                data-detail="desktop"
+                aria-haspopup="dialog"
+                aria-label="查看Desktop Pet 桌寵工作助理的畫面與專案詳情"
+              >
+                <img
+                  alt="灰貓桌寵的提醒和摸頭動作"
+                  loading="lazy"
+                  src="./portfolio/desktop-rest.png"
+                /><video
+                  id="pet-motion"
+                  muted
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                  src="./portfolio/desktop-actions.mp4"
+                ></video>
+              </button>
+              <span class="demo-tech">Swift · macOS</span>
+              <h3 class="demo-title">Desktop Pet 桌寵工作助理</h3>
+              <p class="demo-note">
+                灰貓會提醒我哪些訊息點名要我確認。點過的提醒不再跳出，待辦仍會保留，直到我完成工作。
+              </p>
+              <div class="entryactions">
+                <button
+                  class="readmore"
+                  data-detail="desktop"
+                  aria-haspopup="dialog"
+                  aria-label="查看Desktop Pet 桌寵工作助理的專案詳情"
+                >
+                  專案詳情<svg aria-hidden="true"><use href="#arrow" /></svg></button
+                ><a
+                  class="launch repo"
+                  href="https://github.com/smallma/Desktop-Pet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Desktop Pet 桌寵工作助理，GitHub 原始碼，另開分頁"
+                  >GitHub 原始碼<svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="demo" data-key="crop" id="featured-crop">
+              <button
+                class="screen"
+                data-detail="crop"
+                aria-haspopup="dialog"
+                aria-label="查看PMKT Image Studio的畫面與專案詳情"
+              >
+                <img
+                  alt="PMKT Image Studio 本機編輯畫面，使用三張作品集造型測試多圖裁切。"
+                  loading="lazy"
+                  src="./portfolio/crop.webp"
+                />
+              </button>
+              <span class="demo-tech">Canvas 影像編輯</span>
+              <h3 class="demo-title">PMKT Image Studio</h3>
+              <p class="demo-note">
+                每張圖各自保留裁切範圍。旋轉或鏡射時重算座標，切換照片也能接續編輯。
+              </p>
+              <div class="entryactions">
+                <button
+                  class="readmore"
+                  data-detail="crop"
+                  aria-haspopup="dialog"
+                  aria-label="查看PMKT Image Studio的專案詳情"
+                >
+                  專案詳情<svg aria-hidden="true"><use href="#arrow" /></svg></button
+                ><a
+                  class="launch"
+                  href="https://image-crop-ten.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="PMKT Image Studio，開啟編輯器，另開分頁"
+                  >開啟編輯器<svg class="up" aria-hidden="true"><use href="#arrow" /></svg></a
+                ><a
+                  class="launch repo"
+                  href="https://github.com/smallma/image-crop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="PMKT Image Studio，GitHub 原始碼，另開分頁"
+                  >GitHub 原始碼<svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+          <div id="catalog">
+            <div id="vercel"></div>
+            <div id="code"></div>
+            <div id="links"></div>
+            <div class="eyebrow mono"><i></i>04 &nbsp; / &nbsp; PROJECT INDEX</div>
+            <div class="heading cataloghead">
+              <h2>專案索引<sup>79</sup></h2>
+              <div class="switch" role="group" aria-label="專案範圍">
+                <button id="full" aria-pressed="true">全部 79</button
+                ><button id="linked" aria-pressed="false">有連結 19</button
+                ><button id="github" aria-pressed="false">GitHub 9</button>
+              </div>
+            </div>
+          </div>
+          <div class="filters">
+            <label class="search"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" /></svg
+              ><input
+                id="query"
+                type="search"
+                autocomplete="off"
+                aria-label="搜尋作品或技術"
+                placeholder="搜尋專案或技術，例如 AEM"
+            /></label>
+            <label class="select"
+              ><select id="category" aria-label="篩選類別">
+                <option value="">全部類別</option>
+                <option>前端架構與內容平台</option>
+                <option>品質工程與資料檢查</option>
+                <option>團隊管理與工程協作</option>
+                <option>AI 工作流與開發工具</option>
+                <option>產品網站與商務交付</option>
+                <option>影像、設計與內容工具</option>
+                <option>桌面應用與裝置整合</option>
+                <option>生活服務與互動產品</option>
+                <option>互動教學、動態與 3D</option></select
+              ><svg aria-hidden="true" class="diag"><use href="#arrow" /></svg
+            ></label>
+            <button id="clear">清除條件</button>
+          </div>
+          <div id="counter" role="status"></div>
+          <div id="featured-matches" hidden></div>
+          <div id="rows"></div>
+          <div id="paging">
+            <button class="round" aria-label="前一頁" id="back">
+              <svg class="prev" aria-hidden="true"><use href="#arrow" /></svg></button
+            ><span class="mono" id="page"></span
+            ><button class="round" aria-label="下一頁" id="forward">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="lab" class="lab" aria-label="互動實驗與個人作品">
+        <div class="wrap">
+          <div class="eyebrow mono"><i></i>05 &nbsp; / &nbsp; INTERACTIVE LAB</div>
+          <div class="labhead">
+            <h2>個人實驗室</h2>
+            <div class="labtabs" aria-label="切換實驗" role="group">
+              <button aria-pressed="true">Frameflow</button
+              ><button aria-pressed="false">HearLocal</button><button aria-pressed="false">ORBIT</button>
+            </div>
+          </div>
+          <div class="particlebox">
+            <canvas id="dots" aria-hidden="true"></canvas
+            ><b class="wordBackup" aria-hidden="true">FLOW</b>
+          </div>
+          <div class="labtext">
+            <div aria-live="polite">
+              <h3 id="labname">Frameflow 生成任務平台</h3>
+              <p id="labdesc"></p>
+              <div class="labactions">
+                <button id="labmore" class="readmore" aria-haspopup="dialog">
+                  專案詳情 <svg aria-hidden="true"><use href="#arrow" /></svg>
+                </button>
+                <div id="lablinks"></div>
+              </div>
+            </div>
+            <button class="scatter">
+              <svg aria-hidden="true"><use href="#spark" /></svg> 撥動粒子
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="section wrap">
+        <div class="eyebrow mono"><i></i>06 &nbsp; / &nbsp; EXPERIENCE</div>
+        <div class="about">
+          <div>
+            <h2>關於我</h2>
+            <p>
+              2015 年加入華碩，我接手的第一個產品是 ZenFone
+              Zoom。當時除了做響應式網頁，我也參與建立團隊的 Git 環境、前端框架和驗收規範。
+            </p>
+            <p>
+              現在帶人，我喜歡拿真實的頁面問題來教。例如把一個反覆出現的錯誤拆成可重現的步驟，和同事一起訂出驗收方式。工作坊之後，已經有同事把批次更新流程用在日常維護。
+            </p>
+            <p>離開螢幕，我喜歡攝影，也喜歡拼樂高。</p>
+            <div class="teamlinks">
+              <button data-detail="team" aria-haspopup="dialog">團隊排程工具 <span>↗</span></button
+              ><button data-detail="training" aria-haspopup="dialog">前端工作坊 <span>↗</span></button>
+            </div>
+          </div>
+          <div class="jobs">
+            <article>
+              <small>2015.07 — 至今</small>
+              <h3>華碩電腦</h3>
+              <p>主任工程師，現任前端開發課長</p>
+              <p>負責前端架構、程式碼審查、人力調度、培訓與績效評估。</p>
+            </article>
+            <article>
+              <small>2010.09 — 2015.06</small>
+              <h3>廣達電腦</h3>
+              <p>廣達研究院，軟體開發二級專員</p>
+              <p>從 Linux 監控和 OpenStack 工具開發，轉向 QOCA 通訊介面與 Jaybo 推播服務。</p>
+            </article>
+            <article>
+              <small>2007.09 — 2009.08</small>
+              <h3>國立臺北科技大學</h3>
+              <p>電機工程所碩士，研究遙測影像分類與地理資訊視覺化。</p>
+              <details class="award">
+                <summary>2009 IEEE GRSS 台北分會最佳論文獎</summary>
+                <img
+                  loading="lazy"
+                  src="./images/education/ieee/history_img.webp"
+                  width="620"
+                  height="440"
+                  alt="IEEE Geoscience and Remote Sensing Society, Taipei Chapter, Best Thesis Award for 2009"
+                />
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="contactline">
+          <h2>聯絡我</h2>
+          <div>
+            <button id="copyemail" aria-live="polite">複製信箱</button
+            ><a id="resume-again" href="./portfolio/Rain-Lin-Resume.pdf" download="Rain-Lin-Resume.pdf"
+              >下載履歷 <svg aria-hidden="true"><use href="#down" /></svg
+            ></a>
+          </div>
+        </div>
+        <a class="contact" href="mailto:s.rain@yahoo.com.tw"
+          ><span>s.rain@yahoo.com.tw</span><svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <div class="foot">
+          <span>© 2026 Rain Lin</span
+          ><a href="https://github.com/smallma" target="_blank" rel="noopener noreferrer">GitHub ↗</a
+          ><a href="#top">回到頂端 ↑</a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="case-title">
+      <div class="dialoghead">
+        <span id="case-id" class="mono"></span><button id="close" aria-label="關閉案例">×</button>
+      </div>
+      <article id="detail"></article>
+    </dialog>
+    <dialog id="project" aria-labelledby="project-title">
+      <div class="dialoghead">
+        <span id="project-meta" class="mono"></span
+        ><button type="button" id="project-close" aria-label="關閉專案詳情">×</button>
+      </div>
+      <div class="projectbody">
+        <div class="project-name">
+          <h2 id="project-title" aria-live="polite"></h2>
+          <span id="project-state"></span>
+        </div>
+        <p id="problem"></p>
+        <h3>成果與驗證</h3>
+        <p id="proof"></p>
+        <div id="projectlinks"></div>
+        <figure id="projectfigure" hidden>
+          <button type="button" id="zoom" aria-expanded="false">
+            <img id="projectshot" alt="" /><span id="zoomlabel">放大</span>
+          </button>
+          <figcaption><span id="photo-caption"></span> <span id="credit"></span></figcaption>
+        </figure>
+        <div id="process" hidden>
+          <h3>工作流程</h3>
+          <ol id="steps"></ol>
+        </div>
+        <h3>實作方式</h3>
+        <p id="approach"></p>
+        <h3>開發技術與工具</h3>
+        <ul id="stack"></ul>
+
+        <div class="projectnav">
+          <button type="button" id="projectprev">← 上一項</button
+          ><span id="projectcount" class="mono"></span
+          ><button type="button" id="projectnext">下一項 →</button>
+        </div>
+      </div>
+    </dialog>
+    <div id="cursor" aria-hidden="true">↔</div>
+
   </body>
 </html>
